@@ -1,0 +1,133 @@
+{
+ "title": "After the Flood: Chennai Flood-Growth Monitor",
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "zone_kind": "ward",
+ "building_method": "exact",
+ "flood_nrsc_km2": 186.4,
+ "flood_any_km2": 293.3,
+ "yearly": [
+  {
+   "year": 2016,
+   "builtup_km2": 141.202,
+   "builtup_on_flood_km2": 31.236,
+   "index_all": 100.0,
+   "index_flood": 100.0,
+   "share_of_builtup_on_flood_pct": 22.121
+  },
+  {
+   "year": 2017,
+   "builtup_km2": 162.431,
+   "builtup_on_flood_km2": 35.115,
+   "index_all": 115.035,
+   "index_flood": 112.42,
+   "share_of_builtup_on_flood_pct": 21.618
+  },
+  {
+   "year": 2018,
+   "builtup_km2": 168.713,
+   "builtup_on_flood_km2": 36.204,
+   "index_all": 119.484,
+   "index_flood": 115.905,
+   "share_of_builtup_on_flood_pct": 21.459
+  },
+  {
+   "year": 2019,
+   "builtup_km2": 169.209,
+   "builtup_on_flood_km2": 35.92,
+   "index_all": 119.835,
+   "index_flood": 114.997,
+   "share_of_builtup_on_flood_pct": 21.228
+  },
+  {
+   "year": 2020,
+   "builtup_km2": 173.271,
+   "builtup_on_flood_km2": 36.711,
+   "index_all": 122.712,
+   "index_flood": 117.527,
+   "share_of_builtup_on_flood_pct": 21.187
+  },
+  {
+   "year": 2021,
+   "builtup_km2": 172.267,
+   "builtup_on_flood_km2": 36.413,
+   "index_all": 122.001,
+   "index_flood": 116.575,
+   "share_of_builtup_on_flood_pct": 21.138
+  },
+  {
+   "year": 2022,
+   "builtup_km2": 173.143,
+   "builtup_on_flood_km2": 37.002,
+   "index_all": 122.621,
+   "index_flood": 118.46,
+   "share_of_builtup_on_flood_pct": 21.371
+  },
+  {
+   "year": 2023,
+   "builtup_km2": 180.782,
+   "builtup_on_flood_km2": 38.149,
+   "index_all": 128.031,
+   "index_flood": 122.132,
+   "share_of_builtup_on_flood_pct": 21.102
+  }
+ ],
+ "periods": [
+  {
+   "period": "2016-2018",
+   "years": 2,
+   "new_construction_km2": 33.28,
+   "new_on_flood_km2": 5.58,
+   "new_on_flood_km2_per_year": 2.79,
+   "pct_of_new_construction": 16.7,
+   "pct_of_buildable_land": 13.4,
+   "ratio": 1.25
+  },
+  {
+   "period": "2018-2020",
+   "years": 2,
+   "new_construction_km2": 11.88,
+   "new_on_flood_km2": 1.76,
+   "new_on_flood_km2_per_year": 0.88,
+   "pct_of_new_construction": 14.7,
+   "pct_of_buildable_land": 13.4,
+   "ratio": 1.09
+  },
+  {
+   "period": "2020-2023",
+   "years": 3,
+   "new_construction_km2": 16.97,
+   "new_on_flood_km2": 2.61,
+   "new_on_flood_km2_per_year": 0.87,
+   "pct_of_new_construction": 15.1,
+   "pct_of_buildable_land": 13.6,
+   "ratio": 1.11
+  }
+ ],
+ "whole_period": {
+  "new_on_flood_km2": 7.38,
+  "ratio": 1.15,
+  "pct_of_new_construction": 15.5,
+  "pct_of_buildable_land": 13.4
+ },
+ "caveats": [
+  "2015 flood only (NRSC extent, ~100 m detail)",
+  "Building data are model estimates and noisy year to year",
+  "For planning screening, not property-level flood risk"
+ ],
+ "sources": {
+  "flood": "NRSC 2015 flood extent, crowd-sourced flooded streets, GCC reports (OpenCity Chennai Floods 2015 Data)",
+  "radar": "Sentinel-1 RTC via Microsoft Planetary Computer",
+  "buildings": "Google Open Buildings 2.5D Temporal (2016-2023)",
+  "terrain": "Copernicus DEM 30 m",
+  "water_history": "JRC Global Surface Water"
+ }
+}
