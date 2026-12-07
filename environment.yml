@@ -1,0 +1,19 @@
+name: chennai-flood
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-image
+  - rasterio>=1.3
+  - geopandas
+  - shapely
+  - pyproj
+  - matplotlib
+  - contextily
+  - pystac-client
+  - planetary-computer
+  - jupyterlab
+  - ipykernel

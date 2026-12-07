@@ -1,0 +1,9 @@
+place,year,exact_buildings,fast_buildings,count_ratio_fast_vs_exact,builtup_ratio_fast_vs_exact,block_correlation
+Velachery,2016,30853,30853,1.0,1.013,1.0
+T. Nagar,2016,33560,33560,1.0,1.013,1.0
+Sholinganallur (OMR),2016,7766,7766,1.0,1.009,1.0
+Tambaram,2016,23771,20423,0.859,0.851,0.917
+Velachery,2023,41466,41466,1.0,1.012,1.0
+T. Nagar,2023,44217,44217,1.0,1.012,1.0
+Sholinganallur (OMR),2023,12332,12332,1.0,1.01,1.0
+Tambaram,2023,35039,29810,0.851,0.846,0.905
