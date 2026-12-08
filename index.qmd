@@ -1,0 +1,53 @@
+---
+pagetitle: "After the Flood · Chennai Flood-Growth Monitor"
+description: "Is Chennai still building on land that flooded in December 2015? A ward-level screening tool for planners."
+toc: false
+include-after-body:
+  - text: |
+      <script src="website/numbers.js"></script>
+---
+
+::: {.hero}
+<div class="eyebrow">Chennai · December 2015 flood · building growth <span class="num" data-k="first">2016</span>–<span class="num" data-k="last">2023</span></div>
+
+# Is Chennai still building where the water stood?
+
+The **Flood-Growth Monitor** shows, ward by ward, where built-up area is growing on land that flooded in December 2015, so planners can flag those areas for development control and the city’s growth plan.
+
+<div class="btn-row">
+<a class="btn-main" href="website/monitor.html">Open the Flood-Growth Monitor →</a>
+<a class="btn-alt" href="website/process.html">How it was made</a>
+</div>
+:::
+
+## The numbers
+
+::: {.kpis}
+<div class="kpi"><div class="v"><span class="num" data-k="flood_nrsc">186</span> km²</div><div class="l">of the study area inside the official 2015 flood extent (NRSC)</div></div>
+<div class="kpi red"><div class="v"><span class="num" data-k="bf_first">31.2</span> → <span class="num" data-k="bf_last">38.1</span> km²</div><div class="l">built-up area on 2015 flood land, <span class="num" data-k="first">2016</span>–<span class="num" data-k="last">2023</span> (<span class="num" data-k="bf_pct">+22%</span>)</div></div>
+<div class="kpi red"><div class="v"><span class="num" data-k="new_flood">7.4</span> km²</div><div class="l">of new construction on 2015 flood land, <span class="num" data-k="ratio">1.15</span>× what its share of buildable land would predict</div></div>
+<div class="kpi"><div class="v"><span class="num" data-k="nwards">200</span> wards</div><div class="l">ranked in the watchlist; top: <span class="num" data-k="top1">Ward 177 · Adyar</span></div></div>
+:::
+
+**In short:** after the 2015 flood, Chennai kept building on the land that flooded, at about the same rate as on any other buildable land. The flood did not steer growth away. By period, the ratio of new construction on flood land to its share of buildable land was <span class="num" data-k="periods">2016–2018: 1.25 · 2018–2020: 1.09 · 2020–2023: 1.11</span> (above 1 means more than expected).
+
+## What a planning team can do with it
+
+::: {.uses}
+<div><h4>Screen wards</h4>Rank all <span class="num" data-k="nwards">200</span> GCC wards by growth in built-up area on 2015 flood land, and open any ward’s year-by-year trend.</div>
+<div><h4>See where, year by year</h4>Move the year slider to watch construction spread across 250 m cells, with the 2015 flood extent, crowd-reported flooded streets and GCC flood reports as layers.</div>
+<div><h4>Take it into planning work</h4>Download the full ward watchlist as a CSV for development-control reviews, ward plans and the city’s growth plan.</div>
+:::
+
+## How it was built
+
+1. **Mapped the December 2015 flood:** Sentinel-1 radar through the Planetary Computer API, combined with the NRSC flood extent and crowd-reported flooded streets, and checked against 1,080 independent GCC flood reports.
+2. **Measured growth 2016–2023:** Google Open Buildings 2.5D Temporal, every 0.5 m pixel summed into a 10 m grid.
+3. **Overlaid the two:** built-up area on flood land each year, and a fair comparison of new construction against buildable land near existing buildings.
+4. **Built the Monitor:** wards and 250 m cells exported for a web map.
+
+The full process is on the [Process](website/process.qmd) page; methods, validation and limitations are in the [technical appendix](website/appendix.qmd), with all four notebooks.
+
+::: {.callout-note appearance="simple"}
+**Scope.** Based on the 2015 flood (NRSC extent, about 100 m detail) and model-estimated buildings. It is a screening tool for planning review, not a property-level flood-risk assessment. The method is built to be repeated for other cities.
+:::

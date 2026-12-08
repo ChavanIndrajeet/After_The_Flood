@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: docs
+  # Only these files become pages (older notebooks, README and data are left out)
+  render:
+    - index.qmd
+    - website/monitor.qmd
+    - website/process.qmd
+    - website/appendix.qmd
+    - Final_Notebook_01_flood_mapping.ipynb
+    - Final_Notebook_02_urbanization.ipynb
+    - Final_Notebook_03_overlay_results.ipynb
+    - Final_Notebook_04_web_export.ipynb
+  # Copied as-is into the site so the Monitor can load them in the browser
+  resources:
+    - website/data/*
+    - website/monitor.js
+    - website/numbers.js
+    - website/lib/*
+
+# Notebooks are shown exactly as saved: never re-run during the build
+execute:
+  enabled: false
+
+website:
+  title: "After the Flood · Chennai"
+  site-url: https://chavanindrajeet.github.io/After_The_Flood/
+  repo-url: https://github.com/ChavanIndrajeet/After_The_Flood
+  page-navigation: true
+  navbar:
+    background: "#13233A"
+    foreground: "#F5F3EE"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: website/monitor.qmd
+        text: Flood-Growth Monitor
+      - href: website/process.qmd
+        text: Process
+      - text: Technical appendix
+        menu:
+          - href: website/appendix.qmd
+            text: Methods, data and limitations
+          - text: "---"
+          - href: Final_Notebook_01_flood_mapping.ipynb
+            text: "Notebook 1 · Mapping the 2015 flood"
+          - href: Final_Notebook_02_urbanization.ipynb
+            text: "Notebook 2 · Urban growth 2016-2023"
+          - href: Final_Notebook_03_overlay_results.ipynb
+            text: "Notebook 3 · Overlay and watchlist"
+          - href: Final_Notebook_04_web_export.ipynb
+            text: "Notebook 4 · Web export"
+    right:
+      - icon: github
+        href: https://github.com/ChavanIndrajeet/After_The_Flood
+        aria-label: GitHub repository
+  page-footer:
+    left: "After the Flood · Chennai Flood-Growth Monitor · MUSA 5500, University of Pennsylvania, 2026"
+    right: "Data: NRSC, OpenCity, GCC, Google Open Buildings, Copernicus, JRC"
+
+format:
+  html:
+    theme: cosmo
+    css: website/styles.css
+    toc: true
+    toc-depth: 2
+    smooth-scroll: true
+    code-overflow: wrap
+    fig-align: center
+    mainfont: "Inter, Helvetica, Arial, sans-serif"

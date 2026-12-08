@@ -1,0 +1,89 @@
+---
+title: "Technical appendix"
+subtitle: "Data, methods, validation and limitations"
+---
+
+## Notebooks
+
+The full analysis is in four notebooks, shown here exactly as run:
+
+| Notebook | What it does |
+|---|---|
+| [1 · Mapping the 2015 flood](../Final_Notebook_01_flood_mapping.ipynb) | Radar flood map, NRSC extent, crowd-reported streets, validation against GCC reports |
+| [2 · Urban growth](../Final_Notebook_02_urbanization.ipynb) | Building data for every year, method check, year-to-year consistency |
+| [3 · Overlay and watchlist](../Final_Notebook_03_overlay_results.ipynb) | Exposure over time, fair comparison, periods, ward watchlist |
+| [4 · Web export](../Final_Notebook_04_web_export.ipynb) | Summaries for the Monitor: 250 m cells, wards, flood layers, city totals |
+
+Reusable functions are in `chennai_flood.py` in the [repository](https://github.com/ChavanIndrajeet/After_The_Flood).
+
+## Data sources
+
+| Data | Use | Access |
+|---|---|---|
+| Sentinel-1 RTC radar (ESA, via Microsoft Planetary Computer) | Flood map, 6 Dec 2015, vs pre-flood median Mar–Sep 2015 | STAC API (`pystac-client`) |
+| NRSC 2015 flood extent | Main flood layer | OpenCity, *Chennai Floods 2015 Data* (KML) |
+| Crowd-sourced flooded streets (OpenStreetMap India) | Supporting flood layer, buffered ±25 m | OpenCity (KML) |
+| GCC water-stagnation points and flood hotspots | Independent validation only | OpenCity (KML) |
+| Google Open Buildings 2.5D Temporal, 2016–2023 | Building presence, height and count at 0.5 m | Public cloud bucket (GeoTIFF) |
+| Copernicus DEM 30 m | Elevation, slope | Planetary Computer |
+| JRC Global Surface Water | Permanent water, former water bodies | Planetary Computer |
+| GCC ward boundaries | Watchlist units (200 wards) | OpenCity (GeoJSON) |
+
+## Pipeline
+
+1. **Grid.** Everything is placed on one 10 m grid in UTM zone 44N covering the Greater Chennai Corporation and southern suburbs.
+2. **Radar flood map.** Speckle filter (Lee); seasonal brightening removed (citywide median change); water = VV below −15 dB **and** at least 3 dB darker than before; permanent water, slopes over 5° and land above 40 m removed; patches under 0.1 ha removed. An automatic (Otsu) cutoff was tried first, but the 6 December image has no separate water peak.
+3. **Reference flood layers.** NRSC polygons and buffered crowd streets rasterized to the grid.
+4. **Buildings.** Each year’s 0.5 m pixels summed exactly into 10 m cells: built-up share (presence > 0.5), estimated count, mean height.
+5. **Overlay.** Built-up area on each flood layer per year; new construction = cell under 5% built at the start, 30% or more built at the end.
+6. **Fair comparison.** Share of new construction on a layer ÷ share of buildable land on it, using only empty land within 100 m of existing buildings (where construction actually happens; median distance 14 m). Repeated without dense neighbourhoods as a robustness check.
+7. **Wards and web export.** Ward totals and 250 m cells written as GeoJSON for the Monitor.
+
+## Validation
+
+**Flood layers against 1,080 GCC flood reports** (a report counts if within 100 m of the layer):
+
+| Layer | Reports captured |
+|---|---|
+| Radar (6 Dec 2015) | 0.6% |
+| NRSC 2015 extent | 65.6% |
+| Crowd-reported streets | 74.4% |
+| All combined | 89.6% |
+
+**Radar water cutoff sensitivity:** 52.6 km² at −14 dB, 41.2 at −15, 30.5 at −16, 20.3 at −17.
+
+**Building method check** (fast 4 m overview vs exact 0.5 m sum, four 3 km squares, 2016 and 2023): counts matched in three of four squares, but built-up area differed by up to 15% (Tambaram), so the exact method was used throughout.
+
+**Radar brightening test.** Built-up pixels that became brighter after the flood were tested as a sign of hidden urban flooding: 21.8% of built-up land brightened inside the NRSC flood extent vs 23.3% outside, so brightening does not identify flooded neighbourhoods and was not used.
+
+## The 2016–2017 jump
+
+Built-up area rises from 141.2 km² in 2016 to 162.4 km² in 2017 (+15% in one year), then grows 0–4% a year to 180.8 km² in 2023. Two explanations were considered:
+
+- **Rebuilding after the flood.** If flood damage removed buildings and rebuilding followed, the jump should be concentrated on land that flooded. Instead, built-up area on 2015 flood land grew *less* than the whole study area from 2016 to 2017 (+12.4% vs +15.0%), and most of the increase was on land that did not flood.
+- **A data effect.** Open Buildings Temporal is derived from Sentinel-2 imagery. Only one Sentinel-2 satellite was in orbit in 2016 (the second launched in March 2017), giving fewer and cloudier images in a monsoon year, which plausibly led to fewer detected buildings.
+
+The evidence favours a data effect. Figures measured from 2016, including the first period of the slowdown chart, are therefore likely overstated; the later periods are the more reliable guide to the trend. The Monitor shows a warning when this pattern is present.
+
+## Limitations
+
+- **One flood event.** The flood layer is December 2015 only; areas that flood in other events are not captured.
+- **Resolution.** The NRSC extent is about 100 m, coarser than the 10 m building data; cells near its edges are uncertain.
+- **Model-estimated buildings.** Open Buildings is a machine-learning product, noisy year to year (see the 2016–2017 jump and a small drop in 2021). Built-up *area* is used rather than building counts, which overstate growth in dense areas.
+- **Assumptions.** Crowd streets buffered ±25 m; new construction thresholds (5% / 30%); buildable land within 100 m of existing buildings.
+- **Ward coverage.** Wards cover the Greater Chennai Corporation only; suburbs appear on the map but not in the watchlist.
+- **Use.** A screening tool for planning review, not a property-level flood-risk assessment.
+
+## Course requirements met
+
+| Requirement | Where |
+|---|---|
+| Data collected through an API | Sentinel-1, DEM and JRC via the Planetary Computer STAC API (Notebook 1) |
+| 3 or more data sources | Eight sources (table above) |
+| Raster analysis | Radar flood mapping, building rasters, zonal statistics (Notebooks 1–3) |
+| Reasonably complex analysis | Multi-source overlay, fair comparison, robustness checks |
+| Interactive visualization | The [Flood-Growth Monitor](monitor.qmd): year slider, layers, ward selection, linked charts, download |
+
+## Tools
+
+Python (NumPy, pandas, SciPy, scikit-image, rasterio, GeoPandas, Shapely, pyproj, pystac-client, planetary-computer, matplotlib, contextily), Quarto, MapLibre GL JS, OpenFreeMap basemap, GitHub Pages.

@@ -1,0 +1,67 @@
+---
+title: "Process"
+subtitle: "How the Flood-Growth Monitor was built, in five steps"
+include-after-body:
+  - text: |
+      <script src="numbers.js"></script>
+---
+
+The question: **after the December 2015 flood, did Chennai keep building on the land that flooded, and is it slowing down?** The study area is the Greater Chennai Corporation plus the southern suburbs (Tambaram, Pallikaranai, the OMR corridor), analysed on one 10 m grid.
+
+![Study area: Chennai and its southern suburbs](../outputs/final/figures/s01_study_area.png){width=70%}
+
+## Step 1 · Map where the water stood
+
+Calm water reflects radar away from the satellite, so flooded ground turns dark. Sentinel-1 radar from 6 December 2015 was compared with a pre-flood median (March–September 2015, same orbit), queried through the Microsoft Planetary Computer STAC API.
+
+![Before and after the flood: the same area in Sentinel-1 radar, and the pixels mapped as flooded](../outputs/final/figures/s02b_radar_zoom.png)
+
+Radar found about 41 km² of standing water, mostly on open land at the city’s edges: a range of 20 to 53 km² depending on the water cutoff.
+
+![Radar flood map, 6 December 2015](../outputs/final/figures/s04_radar_flood_2015.png){width=70%}
+
+## Step 2 · Fill the radar’s blind spot
+
+In dense neighbourhoods, flooded streets don’t look dark to radar: the signal bounces between water and walls. Tested against **1,080 Greater Chennai Corporation flood reports** (not used to build any layer), radar alone captured **0.6%**. Adding the official **NRSC 2015 flood extent** and **crowd-reported flooded streets** (OpenStreetMap India) raised that to **90%**.
+
+![Share of GCC flood reports captured by each layer](../outputs/final/figures/s07_gcc_check.png)
+
+![The 2015 flood from three sources, with GCC reports as dots](../outputs/final/figures/s06_flood_sources_map.png){width=70%}
+
+The **NRSC extent (<span class="num" data-k="flood_nrsc">186</span> km²)** is the main flood layer used in the Monitor.
+
+## Step 3 · Measure growth, <span class="num" data-k="first">2016</span>–<span class="num" data-k="last">2023</span>
+
+Google Open Buildings 2.5D Temporal gives yearly building maps at 0.5 m. Every pixel was summed into the 10 m grid, after checking that Google’s faster 4 m overview undercounted built-up area. Built-up area grew from <span class="num" data-k="bu_first">141</span> to <span class="num" data-k="bu_last">181</span> km² (<span class="num" data-k="bu_pct">+28%</span>).
+
+![Built-up area by year, with year-to-year changes; flagged years look like model noise](../outputs/final/figures/s08_growth_by_year.png)
+
+::: {.callout-warning appearance="simple"}
+**The first year needs care.** Built-up area jumps sharply between the first two years, then grows slowly. The [technical appendix](appendix.qmd#the-2016-2017-jump) explains why this is most likely a data effect, and what it means for the figures below.
+:::
+
+## Step 4 · Overlay: is the city building on flood land?
+
+Built-up area on 2015 flood land grew from <span class="num" data-k="bf_first">31.2</span> to <span class="num" data-k="bf_last">38.1</span> km² (<span class="num" data-k="bf_pct">+22%</span>).
+
+![Built-up area on 2015 flood land each year, compared with the whole study area](../outputs/final/figures/s11_exposure_over_time.png)
+
+Because new construction almost always happens next to existing buildings, the fair test compares the share of new construction on flood land with the share of **buildable land within 100 m of existing buildings** that flooded. A ratio of 1 means exactly as expected.
+
+![Ratio of new construction on each hazard layer to its share of buildable land](../outputs/final/figures/s12_fair_comparison.png)
+
+For the NRSC extent the ratio is <span class="num" data-k="ratio">1.15</span>: <span class="num" data-k="new_flood">7.4</span> km² of new construction, slightly more than expected. Former lake beds and land below 5 m saw less building than expected.
+
+**Is it slowing down?** By period, the ratio was <span class="num" data-k="periods">2016–2018: 1.25 · 2018–2020: 1.09 · 2020–2023: 1.11</span>. Differences under ±0.1 are within data noise, and the first period starts from the uncertain first year.
+
+![New construction on 2015 flood land by period](../outputs/final/figures/s13_slowdown_by_period.png)
+
+## Step 5 · Where: from map to ward watchlist
+
+![New construction on land that flooded in 2015](../outputs/final/figures/s14_new_construction_on_flood_map.png){width=70%}
+
+Results were summed for all <span class="num" data-k="nwards">200</span> GCC wards and ranked by growth in built-up area on 2015 flood land. The top three: <span class="num" data-k="top1">Ward 177 · Adyar</span>, <span class="num" data-k="top2">Ward 22 · Madhavaram</span> and <span class="num" data-k="top3">Ward 64 · Thiru-Vi-Ka-Nagar</span>.
+
+![Ward watchlist: where built-up area on flood land grew most](../outputs/final/figures/s15_watchlist.png)
+
+These ward and 250 m cell results are what the **[Flood-Growth Monitor](monitor.qmd)** displays, with a year slider, ward trends and a downloadable watchlist.

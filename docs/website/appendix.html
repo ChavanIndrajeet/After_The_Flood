@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Technical appendix – After the Flood · Chennai</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-549078e436d6d2077e229bd36326b1fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../website/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">After the Flood · Chennai</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../website/monitor.html"> 
+<span class="menu-text">Flood-Growth Monitor</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../website/process.html"> 
+<span class="menu-text">Process</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-appendix" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Technical appendix</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-appendix">    
+        <li>
+    <a class="dropdown-item" href="../website/appendix.html">
+ <span class="dropdown-text">Methods, data and limitations</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Final_Notebook_01_flood_mapping.html">
+ <span class="dropdown-text">Notebook 1 · Mapping the 2015 flood</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Final_Notebook_02_urbanization.html">
+ <span class="dropdown-text">Notebook 2 · Urban growth 2016-2023</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Final_Notebook_03_overlay_results.html">
+ <span class="dropdown-text">Notebook 3 · Overlay and watchlist</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Final_Notebook_04_web_export.html">
+ <span class="dropdown-text">Notebook 4 · Web export</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ChavanIndrajeet/After_The_Flood"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#notebooks" id="toc-notebooks" class="nav-link active" data-scroll-target="#notebooks">Notebooks</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data sources</a></li>
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link" data-scroll-target="#pipeline">Pipeline</a></li>
+  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">Validation</a></li>
+  <li><a href="#the-20162017-jump" id="toc-the-20162017-jump" class="nav-link" data-scroll-target="#the-20162017-jump">The 2016–2017 jump</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#course-requirements-met" id="toc-course-requirements-met" class="nav-link" data-scroll-target="#course-requirements-met">Course requirements met</a></li>
+  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools">Tools</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Technical appendix</h1>
+<p class="subtitle lead">Data, methods, validation and limitations</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="notebooks" class="level2">
+<h2 class="anchored" data-anchor-id="notebooks">Notebooks</h2>
+<p>The full analysis is in four notebooks, shown here exactly as run:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Notebook</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../Final_Notebook_01_flood_mapping.html">1 · Mapping the 2015 flood</a></td>
+<td>Radar flood map, NRSC extent, crowd-reported streets, validation against GCC reports</td>
+</tr>
+<tr class="even">
+<td><a href="../Final_Notebook_02_urbanization.html">2 · Urban growth</a></td>
+<td>Building data for every year, method check, year-to-year consistency</td>
+</tr>
+<tr class="odd">
+<td><a href="../Final_Notebook_03_overlay_results.html">3 · Overlay and watchlist</a></td>
+<td>Exposure over time, fair comparison, periods, ward watchlist</td>
+</tr>
+<tr class="even">
+<td><a href="../Final_Notebook_04_web_export.html">4 · Web export</a></td>
+<td>Summaries for the Monitor: 250 m cells, wards, flood layers, city totals</td>
+</tr>
+</tbody>
+</table>
+<p>Reusable functions are in <code>chennai_flood.py</code> in the <a href="https://github.com/ChavanIndrajeet/After_The_Flood">repository</a>.</p>
+</section>
+<section id="data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Use</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sentinel-1 RTC radar (ESA, via Microsoft Planetary Computer)</td>
+<td>Flood map, 6 Dec 2015, vs pre-flood median Mar–Sep 2015</td>
+<td>STAC API (<code>pystac-client</code>)</td>
+</tr>
+<tr class="even">
+<td>NRSC 2015 flood extent</td>
+<td>Main flood layer</td>
+<td>OpenCity, <em>Chennai Floods 2015 Data</em> (KML)</td>
+</tr>
+<tr class="odd">
+<td>Crowd-sourced flooded streets (OpenStreetMap India)</td>
+<td>Supporting flood layer, buffered ±25 m</td>
+<td>OpenCity (KML)</td>
+</tr>
+<tr class="even">
+<td>GCC water-stagnation points and flood hotspots</td>
+<td>Independent validation only</td>
+<td>OpenCity (KML)</td>
+</tr>
+<tr class="odd">
+<td>Google Open Buildings 2.5D Temporal, 2016–2023</td>
+<td>Building presence, height and count at 0.5 m</td>
+<td>Public cloud bucket (GeoTIFF)</td>
+</tr>
+<tr class="even">
+<td>Copernicus DEM 30 m</td>
+<td>Elevation, slope</td>
+<td>Planetary Computer</td>
+</tr>
+<tr class="odd">
+<td>JRC Global Surface Water</td>
+<td>Permanent water, former water bodies</td>
+<td>Planetary Computer</td>
+</tr>
+<tr class="even">
+<td>GCC ward boundaries</td>
+<td>Watchlist units (200 wards)</td>
+<td>OpenCity (GeoJSON)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
+<ol type="1">
+<li><strong>Grid.</strong> Everything is placed on one 10 m grid in UTM zone 44N covering the Greater Chennai Corporation and southern suburbs.</li>
+<li><strong>Radar flood map.</strong> Speckle filter (Lee); seasonal brightening removed (citywide median change); water = VV below −15 dB <strong>and</strong> at least 3 dB darker than before; permanent water, slopes over 5° and land above 40 m removed; patches under 0.1 ha removed. An automatic (Otsu) cutoff was tried first, but the 6 December image has no separate water peak.</li>
+<li><strong>Reference flood layers.</strong> NRSC polygons and buffered crowd streets rasterized to the grid.</li>
+<li><strong>Buildings.</strong> Each year’s 0.5 m pixels summed exactly into 10 m cells: built-up share (presence &gt; 0.5), estimated count, mean height.</li>
+<li><strong>Overlay.</strong> Built-up area on each flood layer per year; new construction = cell under 5% built at the start, 30% or more built at the end.</li>
+<li><strong>Fair comparison.</strong> Share of new construction on a layer ÷ share of buildable land on it, using only empty land within 100 m of existing buildings (where construction actually happens; median distance 14 m). Repeated without dense neighbourhoods as a robustness check.</li>
+<li><strong>Wards and web export.</strong> Ward totals and 250 m cells written as GeoJSON for the Monitor.</li>
+</ol>
+</section>
+<section id="validation" class="level2">
+<h2 class="anchored" data-anchor-id="validation">Validation</h2>
+<p><strong>Flood layers against 1,080 GCC flood reports</strong> (a report counts if within 100 m of the layer):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Reports captured</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Radar (6 Dec 2015)</td>
+<td>0.6%</td>
+</tr>
+<tr class="even">
+<td>NRSC 2015 extent</td>
+<td>65.6%</td>
+</tr>
+<tr class="odd">
+<td>Crowd-reported streets</td>
+<td>74.4%</td>
+</tr>
+<tr class="even">
+<td>All combined</td>
+<td>89.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Radar water cutoff sensitivity:</strong> 52.6 km² at −14 dB, 41.2 at −15, 30.5 at −16, 20.3 at −17.</p>
+<p><strong>Building method check</strong> (fast 4 m overview vs exact 0.5 m sum, four 3 km squares, 2016 and 2023): counts matched in three of four squares, but built-up area differed by up to 15% (Tambaram), so the exact method was used throughout.</p>
+<p><strong>Radar brightening test.</strong> Built-up pixels that became brighter after the flood were tested as a sign of hidden urban flooding: 21.8% of built-up land brightened inside the NRSC flood extent vs 23.3% outside, so brightening does not identify flooded neighbourhoods and was not used.</p>
+</section>
+<section id="the-20162017-jump" class="level2">
+<h2 class="anchored" data-anchor-id="the-20162017-jump">The 2016–2017 jump</h2>
+<p>Built-up area rises from 141.2 km² in 2016 to 162.4 km² in 2017 (+15% in one year), then grows 0–4% a year to 180.8 km² in 2023. Two explanations were considered:</p>
+<ul>
+<li><strong>Rebuilding after the flood.</strong> If flood damage removed buildings and rebuilding followed, the jump should be concentrated on land that flooded. Instead, built-up area on 2015 flood land grew <em>less</em> than the whole study area from 2016 to 2017 (+12.4% vs +15.0%), and most of the increase was on land that did not flood.</li>
+<li><strong>A data effect.</strong> Open Buildings Temporal is derived from Sentinel-2 imagery. Only one Sentinel-2 satellite was in orbit in 2016 (the second launched in March 2017), giving fewer and cloudier images in a monsoon year, which plausibly led to fewer detected buildings.</li>
+</ul>
+<p>The evidence favours a data effect. Figures measured from 2016, including the first period of the slowdown chart, are therefore likely overstated; the later periods are the more reliable guide to the trend. The Monitor shows a warning when this pattern is present.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>One flood event.</strong> The flood layer is December 2015 only; areas that flood in other events are not captured.</li>
+<li><strong>Resolution.</strong> The NRSC extent is about 100 m, coarser than the 10 m building data; cells near its edges are uncertain.</li>
+<li><strong>Model-estimated buildings.</strong> Open Buildings is a machine-learning product, noisy year to year (see the 2016–2017 jump and a small drop in 2021). Built-up <em>area</em> is used rather than building counts, which overstate growth in dense areas.</li>
+<li><strong>Assumptions.</strong> Crowd streets buffered ±25 m; new construction thresholds (5% / 30%); buildable land within 100 m of existing buildings.</li>
+<li><strong>Ward coverage.</strong> Wards cover the Greater Chennai Corporation only; suburbs appear on the map but not in the watchlist.</li>
+<li><strong>Use.</strong> A screening tool for planning review, not a property-level flood-risk assessment.</li>
+</ul>
+</section>
+<section id="course-requirements-met" class="level2">
+<h2 class="anchored" data-anchor-id="course-requirements-met">Course requirements met</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Requirement</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data collected through an API</td>
+<td>Sentinel-1, DEM and JRC via the Planetary Computer STAC API (Notebook 1)</td>
+</tr>
+<tr class="even">
+<td>3 or more data sources</td>
+<td>Eight sources (table above)</td>
+</tr>
+<tr class="odd">
+<td>Raster analysis</td>
+<td>Radar flood mapping, building rasters, zonal statistics (Notebooks 1–3)</td>
+</tr>
+<tr class="even">
+<td>Reasonably complex analysis</td>
+<td>Multi-source overlay, fair comparison, robustness checks</td>
+</tr>
+<tr class="odd">
+<td>Interactive visualization</td>
+<td>The <a href="../website/monitor.html">Flood-Growth Monitor</a>: year slider, layers, ward selection, linked charts, download</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tools" class="level2">
+<h2 class="anchored" data-anchor-id="tools">Tools</h2>
+<p>Python (NumPy, pandas, SciPy, scikit-image, rasterio, GeoPandas, Shapely, pyproj, pystac-client, planetary-computer, matplotlib, contextily), Quarto, MapLibre GL JS, OpenFreeMap basemap, GitHub Pages.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/chavanindrajeet\.github\.io\/After_The_Flood\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>After the Flood · Chennai Flood-Growth Monitor · MUSA 5500, University of Pennsylvania, 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Data: NRSC, OpenCity, GCC, Google Open Buildings, Copernicus, JRC</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
