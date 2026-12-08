@@ -4,3 +4,4 @@ __pycache__/
 
 /.quarto/
 **/*.quarto_ipynb
+.Rhistory
