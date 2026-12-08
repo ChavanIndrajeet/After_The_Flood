@@ -7,13 +7,15 @@
       fetch(base + "data/city.json").then((r) => r.json()),
       fetch(base + "data/zones.geojson").then((r) => r.json())
     ]);
-    const ys = city.years, f = ys[0], l = ys[ys.length - 1];
+    const ys = city.years, d0 = ys[0], l = ys[ys.length - 1];
+    const f = city.trend_start && ys.includes(city.trend_start) ? city.trend_start : d0;   // growth baseline
     const by = Object.fromEntries(city.yearly.map((r) => [r.year, r]));
     const top = zones.features.map((x) => x.properties).sort((a, b) => a.rank - b.rank);
     const r1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     const pct = (a, b) => `${b >= a ? "+" : "−"}${Math.abs(Math.round((100 * (b - a)) / a))}%`;
     const N = {
-      first: f, last: l, nyears: ys.length,
+      first: f, last: l, data_first: d0, nyears: ys.length,
+      bu_data_first: Math.round(by[d0].builtup_km2),
       flood_nrsc: Math.round(city.flood_nrsc_km2), flood_any: Math.round(city.flood_any_km2),
       bf_first: r1(by[f].builtup_on_flood_km2), bf_last: r1(by[l].builtup_on_flood_km2),
       bf_pct: pct(by[f].builtup_on_flood_km2, by[l].builtup_on_flood_km2),

@@ -75,7 +75,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-549078e436d6d2077e229bd36326b1fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-19dd01a5028141d3e39758efeb7d8013.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -224,11 +224,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><em>After the Flood: Chennai Flood-Growth Monitor</em>. Step 3 of 4.</p>
 <ol type="1">
-<li><strong>Exposure:</strong> built-up area on 2015 flood land, every year 2016-2023.</li>
+<li><strong>Exposure:</strong> built-up area on 2015 flood land, every year 2017-2023.</li>
 <li><strong>Fair comparison:</strong> new construction on flood land compared with buildable land near existing buildings (ratio &gt; 1 = more than expected).</li>
-<li><strong>Is it slowing down?</strong> The same comparison for three periods (2016-18, 2018-20, 2020-23). Periods, not single years, because the building model is noisy year to year.</li>
-<li><strong>Where:</strong> a ward watchlist (GCC wards if the boundary file is in <code>data/raw/wards/</code>, else 1 km cells).</li>
+<li><strong>Is it slowing down?</strong> The same comparison for three periods (2017-19, 2019-21, 2021-23). Periods, not single years, because the building model is noisy year to year.</li>
+<li><strong>Where:</strong> a watchlist of the 200 GCC wards.</li>
 </ol>
+<p>Trends start in <strong>2017</strong>; the December 2015 flood stays the hazard baseline (see <em>Two baselines</em> below).</p>
 <p>Needs Final Notebooks 01 and 02.</p>
 <div id="1590f029" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd, matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -320,24 +321,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<section id="two-baselines-why-the-trends-start-in-2017" class="level3">
+<h3 class="anchored" data-anchor-id="two-baselines-why-the-trends-start-in-2017">Two baselines: why the trends start in 2017</h3>
+<ul>
+<li><strong>Hazard baseline: the December 2015 flood.</strong> Every result is about land that flooded in 2015.</li>
+<li><strong>Growth baseline: 2017, the first year of consistent building data.</strong> Built-up area jumps about 15% citywide from 2016 to 2017, then grows 0-4% a year. The jump is <em>smaller</em> on 2015 flood land than elsewhere and appears on land that never flooded, so it points to a data effect (fewer Sentinel-2 images in 2016) rather than post-flood rebuilding.</li>
+<li><strong>2016 is kept for context:</strong> it stays in Notebook 02 and on the Monitor’s year slider, but trend figures, the period comparison and the ward ranking are measured from 2017. Construction between the flood and 2017 is not lost: it is part of the 2017 stock on flood land; only its timing is unknown.</li>
+</ul>
+<div id="d1585e70" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>TREND_START <span class="op">=</span> cf.TREND_START          <span class="co"># 2017: growth baseline (hazard baseline stays the Dec 2015 flood)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>PERIODS <span class="op">=</span> cf.PERIODS                  <span class="co"># (2017, 2019), (2019, 2021), (2021, 2023)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>bld_all <span class="op">=</span> bld                         <span class="co"># all years, 2016-2023, kept for reference</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>bld <span class="op">=</span> {y: b <span class="cf">for</span> y, b <span class="kw">in</span> bld_all.items() <span class="cf">if</span> y <span class="op">&gt;=</span> TREND_START}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>years <span class="op">=</span> <span class="bu">sorted</span>(bld)<span class="op">;</span> first, last <span class="op">=</span> years[<span class="dv">0</span>], years[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Trend years:'</span>, years, <span class="st">'| periods:'</span>, PERIODS)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Trend years: [2017, 2018, 2019, 2020, 2021, 2022, 2023] | periods: [(2017, 2019), (2019, 2021), (2021, 2023)]</code></pre>
+</div>
+</div>
+</section>
 <section id="exposure-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="exposure-over-time">1 | Exposure over time</h2>
-<div id="8afdc049" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ye <span class="op">=</span> cf.yearly_exposure(bld, nrsc, land)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ye.to_csv(TAB<span class="op">/</span><span class="st">'exposure_by_year.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="fl">5.2</span>))</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(ye.year, ye.builtup_on_flood_km2, marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>])</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Built-up area on 2015 flood land (km²)'</span>, loc<span class="op">=</span><span class="st">'left'</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_xticks(ye.year)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(ye.year, ye.index_flood, marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>], label<span class="op">=</span><span class="st">'On 2015 flood land'</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(ye.year, ye.index_all, marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span><span class="st">'#4d4d4d'</span>, label<span class="op">=</span><span class="st">'Whole study area'</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="ss">f'Growth indexed to </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss"> = 100'</span>, loc<span class="op">=</span><span class="st">'left'</span>)<span class="op">;</span> ax[<span class="dv">1</span>].legend()<span class="op">;</span> ax[<span class="dv">1</span>].set_xticks(ye.year)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="ss">f'Built-up area on flood land: </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss"> to </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> km² (</span><span class="sc">{</span>ye<span class="sc">.</span>index_flood<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="dv">100</span><span class="sc">:+.0f}</span><span class="ss">%)'</span>, x<span class="op">=</span><span class="fl">0.02</span>, ha<span class="op">=</span><span class="st">'left'</span>, fontsize<span class="op">=</span><span class="dv">18</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> cf.save_slide(fig, <span class="st">'s11_exposure_over_time'</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>ye</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="8afdc049" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ye <span class="op">=</span> cf.yearly_exposure(bld, nrsc, land)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ye.to_csv(TAB<span class="op">/</span><span class="st">'exposure_by_year.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="fl">5.2</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(ye.year, ye.builtup_on_flood_km2, marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Built-up area on 2015 flood land (km²)'</span>, loc<span class="op">=</span><span class="st">'left'</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_xticks(ye.year)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(ye.year, ye.index_flood, marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>], label<span class="op">=</span><span class="st">'On 2015 flood land'</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(ye.year, ye.index_all, marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span><span class="st">'#4d4d4d'</span>, label<span class="op">=</span><span class="st">'Whole study area'</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="ss">f'Growth indexed to </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss"> = 100'</span>, loc<span class="op">=</span><span class="st">'left'</span>)<span class="op">;</span> ax[<span class="dv">1</span>].legend()<span class="op">;</span> ax[<span class="dv">1</span>].set_xticks(ye.year)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="ss">f'Built-up area on flood land: </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss"> to </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> km² (</span><span class="sc">{</span>ye<span class="sc">.</span>index_flood<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="dv">100</span><span class="sc">:+.0f}</span><span class="ss">%)'</span>, x<span class="op">=</span><span class="fl">0.02</span>, ha<span class="op">=</span><span class="st">'left'</span>, fontsize<span class="op">=</span><span class="dv">18</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> cf.save_slide(fig, <span class="st">'s11_exposure_over_time'</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>ye</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>saved outputs/final/figures/s11_exposure_over_time.png</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
 
@@ -356,74 +376,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td>2016</td>
-<td>141.202</td>
-<td>31.236</td>
-<td>100.000</td>
-<td>100.000</td>
-<td>22.121</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
 <td>2017</td>
 <td>162.431</td>
 <td>35.115</td>
-<td>115.035</td>
-<td>112.420</td>
+<td>100.000</td>
+<td>100.000</td>
 <td>21.618</td>
 </tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
 <td>2018</td>
 <td>168.713</td>
 <td>36.204</td>
-<td>119.484</td>
-<td>115.905</td>
+<td>103.867</td>
+<td>103.100</td>
 <td>21.459</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
 <td>2019</td>
 <td>169.209</td>
 <td>35.920</td>
-<td>119.835</td>
-<td>114.997</td>
+<td>104.172</td>
+<td>102.293</td>
 <td>21.228</td>
 </tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
 <td>2020</td>
 <td>173.271</td>
 <td>36.711</td>
-<td>122.712</td>
-<td>117.527</td>
+<td>106.673</td>
+<td>104.543</td>
 <td>21.187</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
 <td>2021</td>
 <td>172.267</td>
 <td>36.413</td>
-<td>122.001</td>
-<td>116.575</td>
+<td>106.055</td>
+<td>103.696</td>
 <td>21.138</td>
 </tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
 <td>2022</td>
 <td>173.143</td>
 <td>37.002</td>
-<td>122.621</td>
-<td>118.460</td>
+<td>106.594</td>
+<td>105.373</td>
 <td>21.371</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">7</th>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
 <td>2023</td>
 <td>180.782</td>
 <td>38.149</td>
-<td>128.031</td>
-<td>122.132</td>
+<td>111.297</td>
+<td>108.639</td>
 <td>21.102</td>
 </tr>
 </tbody>
@@ -434,7 +445,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-4-output-3.png" class="img-fluid figure-img"></p>
+<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-5-output-3.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -442,14 +453,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fair-comparison-whole-period" class="level2">
 <h2 class="anchored" data-anchor-id="fair-comparison-whole-period">2 | Fair comparison, whole period</h2>
-<div id="1c643c58" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fc <span class="op">=</span> cf.fair_comparison(bld[first][<span class="st">'built'</span>], bld[last][<span class="st">'built'</span>], hazards, land)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fc.to_csv(TAB<span class="op">/</span><span class="st">'fair_comparison.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>dense <span class="op">=</span> cf.dense_neighbourhood(bld[first][<span class="st">'built'</span>])</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>fc_rob <span class="op">=</span> cf.fair_comparison(bld[first][<span class="st">'built'</span>], np.where(dense, <span class="dv">0</span>, np.nan_to_num(bld[last][<span class="st">'built'</span>])), hazards, land <span class="op">&amp;</span> <span class="op">~</span>dense)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>fc_rob.to_csv(TAB<span class="op">/</span><span class="st">'fair_comparison_excl_dense.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>fc.merge(fc_rob[[<span class="st">'hazard'</span>, <span class="st">'ratio'</span>, <span class="st">'new_construction_km2'</span>]], on<span class="op">=</span><span class="st">'hazard'</span>, suffixes<span class="op">=</span>(<span class="st">''</span>, <span class="st">'_excl_dense'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="1c643c58" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fc <span class="op">=</span> cf.fair_comparison(bld[first][<span class="st">'built'</span>], bld[last][<span class="st">'built'</span>], hazards, land)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>fc.to_csv(TAB<span class="op">/</span><span class="st">'fair_comparison.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>dense <span class="op">=</span> cf.dense_neighbourhood(bld[first][<span class="st">'built'</span>])</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>fc_rob <span class="op">=</span> cf.fair_comparison(bld[first][<span class="st">'built'</span>], np.where(dense, <span class="dv">0</span>, np.nan_to_num(bld[last][<span class="st">'built'</span>])), hazards, land <span class="op">&amp;</span> <span class="op">~</span>dense)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>fc_rob.to_csv(TAB<span class="op">/</span><span class="st">'fair_comparison_excl_dense.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>fc.merge(fc_rob[[<span class="st">'hazard'</span>, <span class="st">'ratio'</span>, <span class="st">'new_construction_km2'</span>]], on<span class="op">=</span><span class="st">'hazard'</span>, suffixes<span class="op">=</span>(<span class="st">''</span>, <span class="st">'_excl_dense'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
 
@@ -470,62 +481,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>NRSC 2015 extent (main)</td>
-<td>7.38</td>
-<td>15.5</td>
-<td>13.4</td>
-<td>1.15</td>
-<td>1.07</td>
-<td>5.93</td>
+<td>4.50</td>
+<td>14.7</td>
+<td>13.3</td>
+<td>1.10</td>
+<td>1.06</td>
+<td>3.66</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>Combined 2015 (any source)</td>
-<td>11.21</td>
-<td>24.0</td>
-<td>20.8</td>
-<td>1.16</td>
-<td>1.09</td>
-<td>9.06</td>
+<td>6.45</td>
+<td>21.5</td>
+<td>20.4</td>
+<td>1.05</td>
+<td>1.01</td>
+<td>5.11</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
 <td>Radar 6 Dec 2015</td>
-<td>0.16</td>
-<td>0.2</td>
-<td>0.8</td>
-<td>0.23</td>
-<td>0.25</td>
-<td>0.16</td>
+<td>0.15</td>
+<td>0.3</td>
+<td>0.9</td>
+<td>0.30</td>
+<td>0.32</td>
+<td>0.15</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
 <td>Crowd-reported streets</td>
-<td>4.74</td>
-<td>10.7</td>
+<td>2.29</td>
 <td>8.2</td>
-<td>1.31</td>
-<td>1.24</td>
-<td>3.65</td>
+<td>7.7</td>
+<td>1.06</td>
+<td>0.99</td>
+<td>1.59</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
 <td>Former water bodies (JRC)</td>
-<td>0.09</td>
-<td>0.1</td>
-<td>1.5</td>
-<td>0.08</td>
-<td>0.09</td>
-<td>0.09</td>
+<td>0.07</td>
+<td>0.2</td>
+<td>1.6</td>
+<td>0.10</td>
+<td>0.11</td>
+<td>0.07</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">5</th>
 <td>Land below 5 m elevation</td>
-<td>3.28</td>
-<td>6.4</td>
-<td>10.7</td>
-<td>0.60</td>
-<td>0.64</td>
-<td>3.24</td>
+<td>2.60</td>
+<td>8.0</td>
+<td>11.2</td>
+<td>0.71</td>
+<td>0.76</td>
+<td>2.55</td>
 </tr>
 </tbody>
 </table>
@@ -533,28 +544,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="0ac5dc7e" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>f2 <span class="op">=</span> fc.iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">5.6</span>))</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [cf.COLORS[<span class="st">'new_on_flood'</span>] <span class="cf">if</span> r <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">'#4393c3'</span> <span class="cf">for</span> r <span class="kw">in</span> f2.ratio]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>ax.barh(f2.hazard, f2.ratio, color<span class="op">=</span>colors)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">'k'</span>, ls<span class="op">=</span><span class="st">'--'</span>, lw<span class="op">=</span><span class="fl">1.2</span>)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> yy, (r, km) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(f2.ratio, f2.new_construction_km2)):</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    ax.text(r <span class="op">+</span> <span class="fl">0.02</span>, yy, <span class="ss">f'</span><span class="sc">{</span>r<span class="sc">:.2f}</span><span class="ss">  (</span><span class="sc">{</span>km<span class="sc">:.1f}</span><span class="ss"> km² new)'</span>, va<span class="op">=</span><span class="st">'center'</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Ratio: share of new construction on the hazard ÷ share of buildable land that is hazard'</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="bu">max</span>(<span class="fl">1.6</span>, f2.ratio.<span class="bu">max</span>() <span class="op">+</span> <span class="fl">0.5</span>))</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="ss">f'New construction </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">: more (red) or less (blue) than expected on flood land'</span>, loc<span class="op">=</span><span class="st">'left'</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s12_fair_comparison'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0ac5dc7e" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>f2 <span class="op">=</span> fc.iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">5.6</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [cf.COLORS[<span class="st">'new_on_flood'</span>] <span class="cf">if</span> r <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">'#4393c3'</span> <span class="cf">for</span> r <span class="kw">in</span> f2.ratio]</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ax.barh(f2.hazard, f2.ratio, color<span class="op">=</span>colors)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">'k'</span>, ls<span class="op">=</span><span class="st">'--'</span>, lw<span class="op">=</span><span class="fl">1.2</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> yy, (r, km) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(f2.ratio, f2.new_construction_km2)):</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    ax.text(r <span class="op">+</span> <span class="fl">0.02</span>, yy, <span class="ss">f'</span><span class="sc">{</span>r<span class="sc">:.2f}</span><span class="ss">  (</span><span class="sc">{</span>km<span class="sc">:.1f}</span><span class="ss"> km² new)'</span>, va<span class="op">=</span><span class="st">'center'</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Ratio: share of new construction on the hazard ÷ share of buildable land that is hazard'</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="bu">max</span>(<span class="fl">1.6</span>, f2.ratio.<span class="bu">max</span>() <span class="op">+</span> <span class="fl">0.5</span>))</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="ss">f'New construction </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">: more (red) or less (blue) than expected on flood land'</span>, loc<span class="op">=</span><span class="st">'left'</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s12_fair_comparison'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>saved outputs/final/figures/s12_fair_comparison.png</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>PosixPath('outputs/final/figures/s12_fair_comparison.png')</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-6-output-3.png" class="img-fluid figure-img"></p>
+<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-7-output-3.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -563,24 +574,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="is-building-on-flood-land-slowing-down" class="level2">
 <h2 class="anchored" data-anchor-id="is-building-on-flood-land-slowing-down">3 | Is building on flood land slowing down?</h2>
 <p>For each period: land empty at the start and built by the end. <strong>Ratio &gt; 1</strong> = more new construction on 2015 flood land than its share of buildable land. A falling ratio, or falling km² per year while citywide construction holds up, would mean the city is steering growth away from flood land.</p>
-<div id="6a504e9f" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pc <span class="op">=</span> cf.period_comparison(bld, nrsc, land)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(pc) <span class="op">&lt;</span> <span class="dv">2</span>:</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'Fewer than two periods available: run Final Notebook 02 with QUICK = False.'</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    pc.to_csv(TAB<span class="op">/</span><span class="st">'slowdown_by_period.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="fl">5.2</span>))</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">0</span>].bar(pc.period, pc.ratio, color<span class="op">=</span>[cf.COLORS[<span class="st">'new_on_flood'</span>] <span class="cf">if</span> r <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">'#4393c3'</span> <span class="cf">for</span> r <span class="kw">in</span> pc.ratio])</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">0</span>].axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">'k'</span>, ls<span class="op">=</span><span class="st">'--'</span>, lw<span class="op">=</span><span class="fl">1.2</span>)</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, r <span class="kw">in</span> <span class="bu">enumerate</span>(pc.ratio): ax[<span class="dv">0</span>].text(i, r, <span class="ss">f'</span><span class="sc">{</span>r<span class="sc">:.2f}</span><span class="ss">'</span>, ha<span class="op">=</span><span class="st">'center'</span>, va<span class="op">=</span><span class="st">'bottom'</span>)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">0</span>].set_title(<span class="st">'Ratio (&gt;1 = more than expected on flood land)'</span>, loc<span class="op">=</span><span class="st">'left'</span>)</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">1</span>].bar(pc.period, pc.new_on_flood_km2_per_year, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>])</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">enumerate</span>(pc.new_on_flood_km2_per_year): ax[<span class="dv">1</span>].text(i, v, <span class="ss">f'</span><span class="sc">{</span>v<span class="sc">:.2f}</span><span class="ss">'</span>, ha<span class="op">=</span><span class="st">'center'</span>, va<span class="op">=</span><span class="st">'bottom'</span>)</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">1</span>].set_title(<span class="st">'New construction on flood land (km² per year)'</span>, loc<span class="op">=</span><span class="st">'left'</span>)</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    trend <span class="op">=</span> <span class="st">'slowing'</span> <span class="cf">if</span> pc.ratio.iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;</span> pc.ratio.iloc[<span class="dv">0</span>] <span class="op">-</span> <span class="fl">0.1</span> <span class="cf">else</span> <span class="st">'rising'</span> <span class="cf">if</span> pc.ratio.iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">&gt;</span> pc.ratio.iloc[<span class="dv">0</span>] <span class="op">+</span> <span class="fl">0.1</span> <span class="cf">else</span> <span class="st">'no clear change'</span></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    fig.suptitle(<span class="ss">f'Building on 2015 flood land by period: </span><span class="sc">{</span>trend<span class="sc">}</span><span class="ss">'</span>, x<span class="op">=</span><span class="fl">0.02</span>, ha<span class="op">=</span><span class="st">'left'</span>, fontsize<span class="op">=</span><span class="dv">18</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()<span class="op">;</span> cf.save_slide(fig, <span class="st">'s13_slowdown_by_period'</span>)</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    display(pc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6a504e9f" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pc <span class="op">=</span> cf.period_comparison(bld, nrsc, land, periods<span class="op">=</span>PERIODS)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(pc) <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'Fewer than two periods available: run Final Notebook 02 for all years.'</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    pc.to_csv(TAB<span class="op">/</span><span class="st">'slowdown_by_period.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="fl">5.2</span>))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">0</span>].bar(pc.period, pc.ratio, color<span class="op">=</span>[cf.COLORS[<span class="st">'new_on_flood'</span>] <span class="cf">if</span> r <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">'#4393c3'</span> <span class="cf">for</span> r <span class="kw">in</span> pc.ratio])</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">0</span>].axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">'k'</span>, ls<span class="op">=</span><span class="st">'--'</span>, lw<span class="op">=</span><span class="fl">1.2</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, r <span class="kw">in</span> <span class="bu">enumerate</span>(pc.ratio): ax[<span class="dv">0</span>].text(i, r, <span class="ss">f'</span><span class="sc">{</span>r<span class="sc">:.2f}</span><span class="ss">'</span>, ha<span class="op">=</span><span class="st">'center'</span>, va<span class="op">=</span><span class="st">'bottom'</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">0</span>].set_title(<span class="st">'Ratio (&gt;1 = more than expected on flood land)'</span>, loc<span class="op">=</span><span class="st">'left'</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">1</span>].bar(pc.period, pc.new_on_flood_km2_per_year, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>])</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">enumerate</span>(pc.new_on_flood_km2_per_year): ax[<span class="dv">1</span>].text(i, v, <span class="ss">f'</span><span class="sc">{</span>v<span class="sc">:.2f}</span><span class="ss">'</span>, ha<span class="op">=</span><span class="st">'center'</span>, va<span class="op">=</span><span class="st">'bottom'</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">1</span>].set_title(<span class="st">'New construction on flood land (km² per year)'</span>, loc<span class="op">=</span><span class="st">'left'</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    trend <span class="op">=</span> <span class="st">'slowing'</span> <span class="cf">if</span> pc.ratio.iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;</span> pc.ratio.iloc[<span class="dv">0</span>] <span class="op">-</span> <span class="fl">0.1</span> <span class="cf">else</span> <span class="st">'rising'</span> <span class="cf">if</span> pc.ratio.iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">&gt;</span> pc.ratio.iloc[<span class="dv">0</span>] <span class="op">+</span> <span class="fl">0.1</span> <span class="cf">else</span> <span class="st">'no clear change'</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    fig.suptitle(<span class="ss">f'Building on 2015 flood land by period: </span><span class="sc">{</span>trend<span class="sc">}</span><span class="ss">'</span>, x<span class="op">=</span><span class="fl">0.02</span>, ha<span class="op">=</span><span class="st">'left'</span>, fontsize<span class="op">=</span><span class="dv">18</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()<span class="op">;</span> cf.save_slide(fig, <span class="st">'s13_slowdown_by_period'</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    display(pc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>saved outputs/final/figures/s13_slowdown_by_period.png</code></pre>
 </div>
@@ -605,36 +616,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td>2016-2018</td>
+<td>2017-2019</td>
 <td>2</td>
-<td>33.28</td>
-<td>5.58</td>
-<td>2.79</td>
-<td>16.7</td>
-<td>13.4</td>
-<td>1.25</td>
+<td>13.00</td>
+<td>1.94</td>
+<td>0.97</td>
+<td>14.9</td>
+<td>13.3</td>
+<td>1.12</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
-<td>2018-2020</td>
+<td>2019-2021</td>
 <td>2</td>
-<td>11.88</td>
-<td>1.76</td>
+<td>11.57</td>
+<td>1.75</td>
 <td>0.88</td>
-<td>14.7</td>
-<td>13.4</td>
-<td>1.09</td>
+<td>15.0</td>
+<td>13.6</td>
+<td>1.10</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
-<td>2020-2023</td>
-<td>3</td>
-<td>16.97</td>
-<td>2.61</td>
-<td>0.87</td>
-<td>15.1</td>
-<td>13.6</td>
-<td>1.11</td>
+<td>2021-2023</td>
+<td>2</td>
+<td>17.22</td>
+<td>2.81</td>
+<td>1.40</td>
+<td>16.3</td>
+<td>13.8</td>
+<td>1.18</td>
 </tr>
 </tbody>
 </table>
@@ -644,70 +655,70 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-7-output-3.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>How to read it.</strong> Differences of ±0.1 in the ratio are within the noise of the building data; only a consistent fall across all three periods counts as slowing down.</p>
-</section>
-<section id="where-map-and-ward-watchlist" class="level2">
-<h2 class="anchored" data-anchor-id="where-map-and-ward-watchlist">4 | Where: map and ward watchlist</h2>
-<div id="c61d6c5d" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>empty, new <span class="op">=</span> cf.new_construction(bld[first][<span class="st">'built'</span>], bld[last][<span class="st">'built'</span>], land)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>flood <span class="op">=</span> hazards[MAIN]</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="dv">10</span><span class="op">;</span> cg <span class="op">=</span> cf.coarse_grid(grid, k)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>new_frac <span class="op">=</span> cf.coarsen_sum(new.astype(<span class="bu">float</span>), k) <span class="op">/</span> k<span class="op">**</span><span class="dv">2</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>new_flood_frac <span class="op">=</span> cf.coarsen_sum((new <span class="op">&amp;</span> flood).astype(<span class="bu">float</span>), k) <span class="op">/</span> k<span class="op">**</span><span class="dv">2</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>flood_frac <span class="op">=</span> cf.coarsen_sum(flood.astype(<span class="bu">float</span>), k) <span class="op">/</span> k<span class="op">**</span><span class="dv">2</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> cf.slide_map(cg, [</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'mask'</span>: flood_frac <span class="op">&gt;</span> <span class="fl">0.3</span>, <span class="st">'color'</span>: <span class="st">'#9ecae1'</span>, <span class="st">'alpha'</span>: <span class="fl">0.55</span>},</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'mask'</span>: (new_frac <span class="op">&gt;=</span> <span class="fl">0.15</span>) <span class="op">&amp;</span> (new_flood_frac <span class="op">&lt;</span> <span class="fl">0.10</span>), <span class="st">'color'</span>: cf.COLORS[<span class="st">'new'</span>], <span class="st">'alpha'</span>: <span class="fl">0.85</span>},</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'mask'</span>: new_flood_frac <span class="op">&gt;=</span> <span class="fl">0.10</span>, <span class="st">'color'</span>: cf.COLORS[<span class="st">'new_on_flood'</span>], <span class="st">'alpha'</span>: <span class="fl">0.95</span>}],</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="ss">f'New construction </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss"> on land that flooded in 2015'</span>,</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    subtitle<span class="op">=</span><span class="ss">f'100 m blocks · </span><span class="sc">{</span>cf<span class="sc">.</span>area_km2(new <span class="op">&amp;</span> flood)<span class="sc">:.1f}</span><span class="ss"> km² of new built-up land inside the NRSC 2015 flood extent'</span>,</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    legend<span class="op">=</span>[(<span class="st">'NRSC 2015 flood extent'</span>, <span class="st">'#9ecae1'</span>), (<span class="st">'New construction elsewhere'</span>, cf.COLORS[<span class="st">'new'</span>]), (<span class="st">'New construction on 2015 flood land'</span>, cf.COLORS[<span class="st">'new_on_flood'</span>])])</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s14_new_construction_on_flood_map'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>saved outputs/final/figures/s14_new_construction_on_flood_map.png</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code>PosixPath('outputs/final/figures/s14_new_construction_on_flood_map.png')</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
 <p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-8-output-3.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="bf914da9" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rasterio.features <span class="im">import</span> rasterize</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>WARD_FILE <span class="op">=</span> Path(<span class="st">'data/Wards/Wards.geojson'</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> gpd.read_file(WARD_FILE).to_crs(grid.crs)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> wards[wards[<span class="st">'Ward_No'</span>] <span class="op">&gt;</span> <span class="dv">0</span>].reset_index(drop<span class="op">=</span><span class="va">True</span>)          <span class="co"># ward 0 is not a GCC ward</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_name'</span>] <span class="op">=</span> wards[<span class="st">'Ward_No'</span>].astype(<span class="bu">int</span>).astype(<span class="bu">str</span>)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_id'</span>] <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(wards) <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Ward file: </span><span class="sc">{</span>WARD_FILE<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span><span class="bu">len</span>(wards)<span class="sc">}</span><span class="ss"> wards in </span><span class="sc">{</span>wards[<span class="st">'Zone_Name'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss"> zones"</span>)</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>zones <span class="op">=</span> wards[[<span class="st">'zone_id'</span>, <span class="st">'zone_name'</span>, <span class="st">'geometry'</span>]]</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>zras <span class="op">=</span> rasterize(<span class="bu">zip</span>(zones.geometry, zones.zone_id), out_shape<span class="op">=</span>grid.shape,</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>                 transform<span class="op">=</span>grid.transform, fill<span class="op">=</span><span class="dv">0</span>, dtype<span class="op">=</span><span class="st">'int32'</span>)</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>zs <span class="op">=</span> cf.zone_summary(zones, zras, bld, nrsc, land)</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>zone_of <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(wards[<span class="st">'zone_name'</span>], wards[<span class="st">'Zone_Name'</span>].<span class="bu">str</span>.title()))</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'gcc_zone'</span>] <span class="op">=</span> zs[<span class="st">'zone_name'</span>].<span class="bu">map</span>(zone_of)</span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'label'</span>] <span class="op">=</span> <span class="st">'Ward '</span> <span class="op">+</span> zs[<span class="st">'zone_name'</span>] <span class="op">+</span> <span class="st">' · '</span> <span class="op">+</span> zs[<span class="st">'gcc_zone'</span>]</span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>zs.drop(columns<span class="op">=</span><span class="st">'geometry'</span>).to_csv(TAB<span class="op">/</span><span class="st">'watchlist.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>zs[[<span class="st">'rank'</span>, <span class="st">'label'</span>, <span class="ss">f'builtup_flood_</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">_km2'</span>, <span class="ss">f'builtup_flood_</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">_km2'</span>,</span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">'flood_builtup_change_km2'</span>, <span class="st">'flood_builtup_change_pct'</span>, <span class="st">'new_on_flood_km2'</span>]].head(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>How to read it.</strong> Differences of ±0.1 in the ratio are within the noise of the building data; only a consistent fall across all three periods counts as slowing down. All periods start in or after 2017, the first year of consistent building data.</p>
+</section>
+<section id="where-map-and-ward-watchlist" class="level2">
+<h2 class="anchored" data-anchor-id="where-map-and-ward-watchlist">4 | Where: map and ward watchlist</h2>
+<div id="c61d6c5d" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>empty, new <span class="op">=</span> cf.new_construction(bld[first][<span class="st">'built'</span>], bld[last][<span class="st">'built'</span>], land)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>flood <span class="op">=</span> hazards[MAIN]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="dv">10</span><span class="op">;</span> cg <span class="op">=</span> cf.coarse_grid(grid, k)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>new_frac <span class="op">=</span> cf.coarsen_sum(new.astype(<span class="bu">float</span>), k) <span class="op">/</span> k<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>new_flood_frac <span class="op">=</span> cf.coarsen_sum((new <span class="op">&amp;</span> flood).astype(<span class="bu">float</span>), k) <span class="op">/</span> k<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>flood_frac <span class="op">=</span> cf.coarsen_sum(flood.astype(<span class="bu">float</span>), k) <span class="op">/</span> k<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> cf.slide_map(cg, [</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'mask'</span>: flood_frac <span class="op">&gt;</span> <span class="fl">0.3</span>, <span class="st">'color'</span>: <span class="st">'#9ecae1'</span>, <span class="st">'alpha'</span>: <span class="fl">0.55</span>},</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'mask'</span>: (new_frac <span class="op">&gt;=</span> <span class="fl">0.15</span>) <span class="op">&amp;</span> (new_flood_frac <span class="op">&lt;</span> <span class="fl">0.10</span>), <span class="st">'color'</span>: cf.COLORS[<span class="st">'new'</span>], <span class="st">'alpha'</span>: <span class="fl">0.85</span>},</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'mask'</span>: new_flood_frac <span class="op">&gt;=</span> <span class="fl">0.10</span>, <span class="st">'color'</span>: cf.COLORS[<span class="st">'new_on_flood'</span>], <span class="st">'alpha'</span>: <span class="fl">0.95</span>}],</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="ss">f'New construction </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss"> on land that flooded in 2015'</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    subtitle<span class="op">=</span><span class="ss">f'100 m blocks · </span><span class="sc">{</span>cf<span class="sc">.</span>area_km2(new <span class="op">&amp;</span> flood)<span class="sc">:.1f}</span><span class="ss"> km² of new built-up land inside the NRSC 2015 flood extent'</span>,</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    legend<span class="op">=</span>[(<span class="st">'NRSC 2015 flood extent'</span>, <span class="st">'#9ecae1'</span>), (<span class="st">'New construction elsewhere'</span>, cf.COLORS[<span class="st">'new'</span>]), (<span class="st">'New construction on 2015 flood land'</span>, cf.COLORS[<span class="st">'new_on_flood'</span>])])</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s14_new_construction_on_flood_map'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>saved outputs/final/figures/s14_new_construction_on_flood_map.png</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>PosixPath('outputs/final/figures/s14_new_construction_on_flood_map.png')</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-9-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="bf914da9" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rasterio.features <span class="im">import</span> rasterize</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>WARD_FILE <span class="op">=</span> Path(<span class="st">'data/Wards/Wards.geojson'</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> gpd.read_file(WARD_FILE).to_crs(grid.crs)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> wards[wards[<span class="st">'Ward_No'</span>] <span class="op">&gt;</span> <span class="dv">0</span>].reset_index(drop<span class="op">=</span><span class="va">True</span>)          <span class="co"># ward 0 is not a GCC ward</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_name'</span>] <span class="op">=</span> wards[<span class="st">'Ward_No'</span>].astype(<span class="bu">int</span>).astype(<span class="bu">str</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_id'</span>] <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(wards) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Ward file: </span><span class="sc">{</span>WARD_FILE<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span><span class="bu">len</span>(wards)<span class="sc">}</span><span class="ss"> wards in </span><span class="sc">{</span>wards[<span class="st">'Zone_Name'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss"> zones"</span>)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>zones <span class="op">=</span> wards[[<span class="st">'zone_id'</span>, <span class="st">'zone_name'</span>, <span class="st">'geometry'</span>]]</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>zras <span class="op">=</span> rasterize(<span class="bu">zip</span>(zones.geometry, zones.zone_id), out_shape<span class="op">=</span>grid.shape,</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>                 transform<span class="op">=</span>grid.transform, fill<span class="op">=</span><span class="dv">0</span>, dtype<span class="op">=</span><span class="st">'int32'</span>)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>zs <span class="op">=</span> cf.zone_summary(zones, zras, bld, nrsc, land, periods<span class="op">=</span>PERIODS, trend_start<span class="op">=</span>TREND_START)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>zone_of <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(wards[<span class="st">'zone_name'</span>], wards[<span class="st">'Zone_Name'</span>].<span class="bu">str</span>.title()))</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'gcc_zone'</span>] <span class="op">=</span> zs[<span class="st">'zone_name'</span>].<span class="bu">map</span>(zone_of)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'label'</span>] <span class="op">=</span> <span class="st">'Ward '</span> <span class="op">+</span> zs[<span class="st">'zone_name'</span>] <span class="op">+</span> <span class="st">' · '</span> <span class="op">+</span> zs[<span class="st">'gcc_zone'</span>]</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>zs.drop(columns<span class="op">=</span><span class="st">'geometry'</span>).to_csv(TAB<span class="op">/</span><span class="st">'watchlist.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>zs[[<span class="st">'rank'</span>, <span class="st">'label'</span>, <span class="ss">f'builtup_flood_</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">_km2'</span>, <span class="ss">f'builtup_flood_</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">_km2'</span>,</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">'flood_builtup_change_km2'</span>, <span class="st">'flood_builtup_change_pct'</span>, <span class="st">'new_on_flood_km2'</span>]].head(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Ward file: Wards.geojson | 200 wards in 15 zones</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div>
 
 
@@ -717,7 +728,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">rank</th>
 <th data-quarto-table-cell-role="th">label</th>
-<th data-quarto-table-cell-role="th">builtup_flood_2016_km2</th>
+<th data-quarto-table-cell-role="th">builtup_flood_2017_km2</th>
 <th data-quarto-table-cell-role="th">builtup_flood_2023_km2</th>
 <th data-quarto-table-cell-role="th">flood_builtup_change_km2</th>
 <th data-quarto-table-cell-role="th">flood_builtup_change_pct</th>
@@ -728,152 +739,152 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>1</td>
-<td>Ward 177 · Adyar</td>
-<td>0.5549</td>
-<td>0.6713</td>
-<td>0.1165</td>
-<td>20.9901</td>
-<td>0.0765</td>
+<td>Ward 22 · Madhavaram</td>
+<td>0.3077</td>
+<td>0.3828</td>
+<td>0.0752</td>
+<td>24.4263</td>
+<td>0.1029</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>2</td>
-<td>Ward 22 · Madhavaram</td>
-<td>0.2807</td>
-<td>0.3828</td>
-<td>0.1021</td>
-<td>36.3832</td>
-<td>0.1330</td>
+<td>Ward 17 · Manali</td>
+<td>0.1163</td>
+<td>0.1803</td>
+<td>0.0640</td>
+<td>55.0186</td>
+<td>0.0837</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
 <td>3</td>
-<td>Ward 64 · Thiru-Vi-Ka-Nagar</td>
-<td>0.5344</td>
-<td>0.6329</td>
-<td>0.0985</td>
-<td>18.4383</td>
-<td>0.1001</td>
+<td>Ward 100 · Annanagar</td>
+<td>0.4130</td>
+<td>0.4610</td>
+<td>0.0480</td>
+<td>11.6244</td>
+<td>0.0610</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
 <td>4</td>
-<td>Ward 100 · Annanagar</td>
-<td>0.3726</td>
-<td>0.4610</td>
-<td>0.0884</td>
-<td>23.7264</td>
-<td>0.1003</td>
+<td>Ward 188 · Perungudi</td>
+<td>0.1921</td>
+<td>0.2379</td>
+<td>0.0458</td>
+<td>23.8496</td>
+<td>0.0563</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
 <td>5</td>
-<td>Ward 17 · Manali</td>
-<td>0.1011</td>
-<td>0.1803</td>
-<td>0.0793</td>
-<td>78.4009</td>
-<td>0.1057</td>
+<td>Ward 64 · Thiru-Vi-Ka-Nagar</td>
+<td>0.5918</td>
+<td>0.6329</td>
+<td>0.0411</td>
+<td>6.9472</td>
+<td>0.0465</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">5</th>
 <td>6</td>
-<td>Ward 34 · Tondiarpet</td>
-<td>0.2877</td>
-<td>0.3649</td>
-<td>0.0773</td>
-<td>26.8671</td>
-<td>0.0755</td>
+<td>Ward 177 · Adyar</td>
+<td>0.6318</td>
+<td>0.6713</td>
+<td>0.0396</td>
+<td>6.2637</td>
+<td>0.0258</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">6</th>
 <td>7</td>
-<td>Ward 179 · Adyar</td>
-<td>0.4355</td>
-<td>0.5106</td>
-<td>0.0751</td>
-<td>17.2513</td>
-<td>0.0666</td>
+<td>Ward 19 · Manali</td>
+<td>0.1172</td>
+<td>0.1554</td>
+<td>0.0382</td>
+<td>32.5723</td>
+<td>0.0625</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">7</th>
 <td>8</td>
-<td>Ward 127 · Kodambakkam</td>
-<td>0.4488</td>
-<td>0.5208</td>
-<td>0.0719</td>
-<td>16.0234</td>
-<td>0.0831</td>
+<td>Ward 198 · Sozhinganallur</td>
+<td>0.0190</td>
+<td>0.0553</td>
+<td>0.0363</td>
+<td>191.4651</td>
+<td>0.0475</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">8</th>
 <td>9</td>
-<td>Ward 23 · Madhavaram</td>
-<td>0.1981</td>
-<td>0.2698</td>
-<td>0.0716</td>
-<td>36.1443</td>
-<td>0.0942</td>
+<td>Ward 86 · Ambattur</td>
+<td>0.0917</td>
+<td>0.1280</td>
+<td>0.0363</td>
+<td>39.5292</td>
+<td>0.0487</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">9</th>
 <td>10</td>
-<td>Ward 188 · Perungudi</td>
-<td>0.1684</td>
-<td>0.2379</td>
-<td>0.0695</td>
-<td>41.2477</td>
-<td>0.0747</td>
+<td>Ward 34 · Tondiarpet</td>
+<td>0.3338</td>
+<td>0.3649</td>
+<td>0.0311</td>
+<td>9.3311</td>
+<td>0.0386</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">10</th>
 <td>11</td>
-<td>Ward 128 · Kodambakkam</td>
-<td>0.4332</td>
-<td>0.4993</td>
-<td>0.0661</td>
-<td>15.2495</td>
-<td>0.0566</td>
+<td>Ward 179 · Adyar</td>
+<td>0.4841</td>
+<td>0.5106</td>
+<td>0.0265</td>
+<td>5.4649</td>
+<td>0.0307</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">11</th>
 <td>12</td>
-<td>Ward 170 · Adyar</td>
-<td>0.4788</td>
-<td>0.5439</td>
-<td>0.0651</td>
-<td>13.5975</td>
-<td>0.0650</td>
+<td>Ward 41 · Tondiarpet</td>
+<td>0.2301</td>
+<td>0.2550</td>
+<td>0.0249</td>
+<td>10.8233</td>
+<td>0.0082</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">12</th>
 <td>13</td>
-<td>Ward 19 · Manali</td>
-<td>0.0949</td>
-<td>0.1554</td>
-<td>0.0606</td>
-<td>63.8350</td>
-<td>0.0845</td>
+<td>Ward 170 · Adyar</td>
+<td>0.5226</td>
+<td>0.5439</td>
+<td>0.0212</td>
+<td>4.0607</td>
+<td>0.0398</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">13</th>
 <td>14</td>
-<td>Ward 65 · Thiru-Vi-Ka-Nagar</td>
-<td>0.2640</td>
-<td>0.3227</td>
-<td>0.0587</td>
-<td>22.2433</td>
-<td>0.0514</td>
+<td>Ward 127 · Kodambakkam</td>
+<td>0.5000</td>
+<td>0.5208</td>
+<td>0.0207</td>
+<td>4.1484</td>
+<td>0.0393</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">14</th>
 <td>15</td>
-<td>Ward 37 · Tondiarpet</td>
-<td>0.3579</td>
-<td>0.4149</td>
-<td>0.0570</td>
-<td>15.9315</td>
-<td>0.0605</td>
+<td>Ward 65 · Thiru-Vi-Ka-Nagar</td>
+<td>0.3021</td>
+<td>0.3227</td>
+<td>0.0206</td>
+<td>6.8140</td>
+<td>0.0233</td>
 </tr>
 </tbody>
 </table>
@@ -881,36 +892,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="c3929697" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> zs.head(<span class="dv">12</span>).iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>ax.barh(top.label, top.flood_builtup_change_km2 <span class="op">*</span> <span class="dv">100</span>, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>])</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="ss">f'Increase in built-up area on 2015 flood land, </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss"> (hectares)'</span>)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Watchlist: where built-up area on flood land grew most'</span>, loc<span class="op">=</span><span class="st">'left'</span>)</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s15_watchlist'</span>)</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">10</span>))</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>zs[zs.flood_builtup_change_km2 <span class="op">&gt;</span> <span class="dv">0</span>].assign(ha<span class="op">=</span><span class="kw">lambda</span> d: d.flood_builtup_change_km2 <span class="op">*</span> <span class="dv">100</span>).plot(column<span class="op">=</span><span class="st">'ha'</span>, cmap<span class="op">=</span><span class="st">'OrRd'</span>, ax<span class="op">=</span>ax, legend<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.85</span>,</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    legend_kwds<span class="op">=</span>{<span class="st">'shrink'</span>: <span class="fl">0.5</span>, <span class="st">'label'</span>: <span class="st">'Increase in built-up area on flood land (ha)'</span>}, zorder<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> cf.slide_map(grid, [], title<span class="op">=</span><span class="st">'Built-up growth on 2015 flood land, by zone'</span>, subtitle<span class="op">=</span><span class="ss">f'</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss"> · '</span> <span class="op">+</span> (<span class="st">'GCC wards'</span> <span class="cf">if</span> WARD_FILE <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> <span class="st">'1 km cells'</span>), ax<span class="op">=</span>ax)</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s16_watchlist_map'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c3929697" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> zs.head(<span class="dv">12</span>).iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>ax.barh(top.label, top.flood_builtup_change_km2 <span class="op">*</span> <span class="dv">100</span>, color<span class="op">=</span>cf.COLORS[<span class="st">'new_on_flood'</span>])</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="ss">f'Increase in built-up area on 2015 flood land, </span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss"> (hectares)'</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Watchlist: where built-up area on flood land grew most'</span>, loc<span class="op">=</span><span class="st">'left'</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s15_watchlist'</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">10</span>))</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>zs[zs.flood_builtup_change_km2 <span class="op">&gt;</span> <span class="dv">0</span>].assign(ha<span class="op">=</span><span class="kw">lambda</span> d: d.flood_builtup_change_km2 <span class="op">*</span> <span class="dv">100</span>).plot(column<span class="op">=</span><span class="st">'ha'</span>, cmap<span class="op">=</span><span class="st">'OrRd'</span>, ax<span class="op">=</span>ax, legend<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.85</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    legend_kwds<span class="op">=</span>{<span class="st">'shrink'</span>: <span class="fl">0.5</span>, <span class="st">'label'</span>: <span class="st">'Increase in built-up area on flood land (ha)'</span>}, zorder<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> cf.slide_map(grid, [], title<span class="op">=</span><span class="st">'Built-up growth on 2015 flood land, by zone'</span>, subtitle<span class="op">=</span><span class="ss">f'</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss"> · '</span> <span class="op">+</span> (<span class="st">'GCC wards'</span> <span class="cf">if</span> WARD_FILE <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> <span class="st">'1 km cells'</span>), ax<span class="op">=</span>ax)</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>cf.save_slide(fig, <span class="st">'s16_watchlist_map'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>saved outputs/final/figures/s15_watchlist.png
 saved outputs/final/figures/s16_watchlist_map.png</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="11">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <pre><code>PosixPath('outputs/final/figures/s16_watchlist_map.png')</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-10-output-3.png" class="img-fluid figure-img"></p>
+<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-11-output-3.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-10-output-4.png" class="img-fluid figure-img"></p>
+<p><img src="Final_Notebook_03_overlay_results_files/figure-html/cell-11-output-4.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -918,28 +929,30 @@ saved outputs/final/figures/s16_watchlist_map.png</code></pre>
 </section>
 <section id="headline-numbers-outputsfinalfiguresheadline_numbers.md" class="level2">
 <h2 class="anchored" data-anchor-id="headline-numbers-outputsfinalfiguresheadline_numbers.md">5 | Headline numbers (<code>outputs/final/figures/headline_numbers.md</code>)</h2>
-<div id="63de7974" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> fc.set_index(<span class="st">'hazard'</span>)<span class="op">;</span> rb <span class="op">=</span> fc_rob.set_index(<span class="st">'hazard'</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> [</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'# Headline numbers (</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>method<span class="sc">}</span><span class="ss"> building data, </span><span class="sc">{</span><span class="bu">len</span>(years)<span class="sc">}</span><span class="ss"> years)'</span>,</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'- 2015 flood extent (NRSC, excl. permanent water): </span><span class="sc">{</span>cf<span class="sc">.</span>area_km2(nrsc)<span class="sc">:.0f}</span><span class="ss"> km²; with radar and crowd streets: </span><span class="sc">{</span>cf<span class="sc">.</span>area_km2(hazards[<span class="st">"Combined 2015 (any source)"</span>])<span class="sc">:.0f}</span><span class="ss"> km²'</span>,</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'- Built-up area on 2015 flood land: </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss"> km² (</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">) to </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> km² (</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">), </span><span class="sc">{</span>ye<span class="sc">.</span>index_flood<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="dv">100</span><span class="sc">:+.0f}</span><span class="ss">% vs </span><span class="sc">{</span>ye<span class="sc">.</span>index_all<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="dv">100</span><span class="sc">:+.0f}</span><span class="ss">% for the whole study area'</span>,</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'- New construction on 2015 flood land: </span><span class="sc">{</span>r<span class="sc">.</span>loc[MAIN, <span class="st">"new_construction_km2"</span>]<span class="sc">:.1f}</span><span class="ss"> km²; ratio </span><span class="sc">{</span>r<span class="sc">.</span>loc[MAIN, <span class="st">"ratio"</span>]<span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>rb<span class="sc">.</span>loc[MAIN, <span class="st">"ratio"</span>]<span class="sc">:.2f}</span><span class="ss"> excluding dense neighbourhoods)'</span>,</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(pc) <span class="op">&gt;=</span> <span class="dv">2</span>:</span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    lines.append(<span class="st">'- By period, ratio: '</span> <span class="op">+</span> <span class="st">', '</span>.join(<span class="ss">f'</span><span class="sc">{</span>p<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>x<span class="sc">:.2f}</span><span class="ss">'</span> <span class="cf">for</span> p, x <span class="kw">in</span> <span class="bu">zip</span>(pc.period, pc.ratio)))</span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>lines.append(<span class="ss">f'- Top of the watchlist: </span><span class="sc">{</span>zs<span class="sc">.</span>label<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> (+</span><span class="sc">{</span>zs<span class="sc">.</span>flood_builtup_change_km2<span class="sc">.</span>iloc[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">100</span><span class="sc">:.0f}</span><span class="ss"> ha on flood land)'</span>)</span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>lines.append(<span class="st">'- Caveats: 2015 flood only; NRSC extent ~100 m; crowd streets buffered 25 m; building data are model estimates and noisy year to year.'</span>)</span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>cf.SLIDES.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>(cf.SLIDES <span class="op">/</span> <span class="st">'headline_numbers.md'</span>).write_text(<span class="st">'</span><span class="ch">\n</span><span class="st">'</span>.join(lines))</span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\n</span><span class="st">'</span>.join(lines))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="63de7974" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> fc.set_index(<span class="st">'hazard'</span>)<span class="op">;</span> rb <span class="op">=</span> fc_rob.set_index(<span class="st">'hazard'</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> [</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'# Headline numbers (</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>method<span class="sc">}</span><span class="ss"> building data)'</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'- Baselines: hazard = December 2015 flood; growth = </span><span class="sc">{</span>TREND_START<span class="sc">}</span><span class="ss"> (first year of consistent building data; 2016 shown for context only)'</span>,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'- 2015 flood extent (NRSC, excl. permanent water): </span><span class="sc">{</span>cf<span class="sc">.</span>area_km2(nrsc)<span class="sc">:.0f}</span><span class="ss"> km²; with radar and crowd streets: </span><span class="sc">{</span>cf<span class="sc">.</span>area_km2(hazards[<span class="st">"Combined 2015 (any source)"</span>])<span class="sc">:.0f}</span><span class="ss"> km²'</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'- Built-up area on 2015 flood land: </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss"> km² (</span><span class="sc">{</span>first<span class="sc">}</span><span class="ss">) to </span><span class="sc">{</span>ye<span class="sc">.</span>builtup_on_flood_km2<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> km² (</span><span class="sc">{</span>last<span class="sc">}</span><span class="ss">), </span><span class="sc">{</span>ye<span class="sc">.</span>index_flood<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="dv">100</span><span class="sc">:+.0f}</span><span class="ss">% vs </span><span class="sc">{</span>ye<span class="sc">.</span>index_all<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="dv">100</span><span class="sc">:+.0f}</span><span class="ss">% for the whole study area'</span>,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f'- New construction on 2015 flood land: </span><span class="sc">{</span>r<span class="sc">.</span>loc[MAIN, <span class="st">"new_construction_km2"</span>]<span class="sc">:.1f}</span><span class="ss"> km²; ratio </span><span class="sc">{</span>r<span class="sc">.</span>loc[MAIN, <span class="st">"ratio"</span>]<span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>rb<span class="sc">.</span>loc[MAIN, <span class="st">"ratio"</span>]<span class="sc">:.2f}</span><span class="ss"> excluding dense neighbourhoods)'</span>,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(pc) <span class="op">&gt;=</span> <span class="dv">2</span>:</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    lines.append(<span class="st">'- By period, ratio: '</span> <span class="op">+</span> <span class="st">', '</span>.join(<span class="ss">f'</span><span class="sc">{</span>p<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>x<span class="sc">:.2f}</span><span class="ss">'</span> <span class="cf">for</span> p, x <span class="kw">in</span> <span class="bu">zip</span>(pc.period, pc.ratio)))</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>lines.append(<span class="ss">f'- Top of the watchlist: </span><span class="sc">{</span>zs<span class="sc">.</span>label<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> (+</span><span class="sc">{</span>zs<span class="sc">.</span>flood_builtup_change_km2<span class="sc">.</span>iloc[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">100</span><span class="sc">:.0f}</span><span class="ss"> ha on flood land)'</span>)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>lines.append(<span class="st">'- Caveats: 2015 flood only; NRSC extent ~100 m; crowd streets buffered 25 m; building data are model estimates and noisy year to year.'</span>)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>cf.SLIDES.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>(cf.SLIDES <span class="op">/</span> <span class="st">'headline_numbers.md'</span>).write_text(<span class="st">'</span><span class="ch">\n</span><span class="st">'</span>.join(lines))</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\n</span><span class="st">'</span>.join(lines))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># Headline numbers (2016-2023, exact building data, 8 years)
+<pre><code># Headline numbers (2017-2023, exact building data)
+- Baselines: hazard = December 2015 flood; growth = 2017 (first year of consistent building data; 2016 shown for context only)
 - 2015 flood extent (NRSC, excl. permanent water): 186 km²; with radar and crowd streets: 293 km²
-- Built-up area on 2015 flood land: 31.2 km² (2016) to 38.1 km² (2023), +22% vs +28% for the whole study area
-- New construction on 2015 flood land: 7.4 km²; ratio 1.15 (1.07 excluding dense neighbourhoods)
-- By period, ratio: 2016-2018 1.25, 2018-2020 1.09, 2020-2023 1.11
-- Top of the watchlist: Ward 177 · Adyar (+12 ha on flood land)
+- Built-up area on 2015 flood land: 35.1 km² (2017) to 38.1 km² (2023), +9% vs +11% for the whole study area
+- New construction on 2015 flood land: 4.5 km²; ratio 1.10 (1.06 excluding dense neighbourhoods)
+- By period, ratio: 2017-2019 1.12, 2019-2021 1.10, 2021-2023 1.18
+- Top of the watchlist: Ward 22 · Madhavaram (+8 ha on flood land)
 - Caveats: 2015 flood only; NRSC extent ~100 m; crowd streets buffered 25 m; building data are model estimates and noisy year to year.</code></pre>
 </div>
 </div>

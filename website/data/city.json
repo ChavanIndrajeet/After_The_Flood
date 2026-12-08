@@ -10,6 +10,7 @@
   2022,
   2023
  ],
+ "trend_start": 2017,
  "zone_kind": "ward",
  "building_method": "exact",
  "flood_nrsc_km2": 186.4,
@@ -82,43 +83,44 @@
  ],
  "periods": [
   {
-   "period": "2016-2018",
+   "period": "2017-2019",
    "years": 2,
-   "new_construction_km2": 33.28,
-   "new_on_flood_km2": 5.58,
-   "new_on_flood_km2_per_year": 2.79,
-   "pct_of_new_construction": 16.7,
-   "pct_of_buildable_land": 13.4,
-   "ratio": 1.25
+   "new_construction_km2": 13.0,
+   "new_on_flood_km2": 1.94,
+   "new_on_flood_km2_per_year": 0.97,
+   "pct_of_new_construction": 14.9,
+   "pct_of_buildable_land": 13.3,
+   "ratio": 1.12
   },
   {
-   "period": "2018-2020",
+   "period": "2019-2021",
    "years": 2,
-   "new_construction_km2": 11.88,
-   "new_on_flood_km2": 1.76,
+   "new_construction_km2": 11.57,
+   "new_on_flood_km2": 1.75,
    "new_on_flood_km2_per_year": 0.88,
-   "pct_of_new_construction": 14.7,
-   "pct_of_buildable_land": 13.4,
-   "ratio": 1.09
+   "pct_of_new_construction": 15.0,
+   "pct_of_buildable_land": 13.6,
+   "ratio": 1.1
   },
   {
-   "period": "2020-2023",
-   "years": 3,
-   "new_construction_km2": 16.97,
-   "new_on_flood_km2": 2.61,
-   "new_on_flood_km2_per_year": 0.87,
-   "pct_of_new_construction": 15.1,
-   "pct_of_buildable_land": 13.6,
-   "ratio": 1.11
+   "period": "2021-2023",
+   "years": 2,
+   "new_construction_km2": 17.22,
+   "new_on_flood_km2": 2.81,
+   "new_on_flood_km2_per_year": 1.4,
+   "pct_of_new_construction": 16.3,
+   "pct_of_buildable_land": 13.8,
+   "ratio": 1.18
   }
  ],
  "whole_period": {
-  "new_on_flood_km2": 7.38,
-  "ratio": 1.15,
-  "pct_of_new_construction": 15.5,
-  "pct_of_buildable_land": 13.4
+  "new_on_flood_km2": 4.5,
+  "ratio": 1.1,
+  "pct_of_new_construction": 14.7,
+  "pct_of_buildable_land": 13.3
  },
  "caveats": [
+  "Trends measured from 2017; 2016 shown for context (likely under-detects buildings)",
   "2015 flood only (NRSC extent, ~100 m detail)",
   "Building data are model estimates and noisy year to year",
   "For planning screening, not property-level flood risk"

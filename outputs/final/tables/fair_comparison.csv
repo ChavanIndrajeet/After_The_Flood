@@ -1,7 +1,7 @@
 hazard,new_construction_km2,pct_of_new_construction,pct_of_buildable_land,ratio
-NRSC 2015 extent (main),7.38,15.5,13.4,1.15
-Combined 2015 (any source),11.21,24.0,20.8,1.16
-Radar 6 Dec 2015,0.16,0.2,0.8,0.23
-Crowd-reported streets,4.74,10.7,8.2,1.31
-Former water bodies (JRC),0.09,0.1,1.5,0.08
-Land below 5 m elevation,3.28,6.4,10.7,0.6
+NRSC 2015 extent (main),4.5,14.7,13.3,1.1
+Combined 2015 (any source),6.45,21.5,20.4,1.05
+Radar 6 Dec 2015,0.15,0.3,0.9,0.3
+Crowd-reported streets,2.29,8.2,7.7,1.06
+Former water bodies (JRC),0.07,0.2,1.6,0.1
+Land below 5 m elevation,2.6,8.0,11.2,0.71

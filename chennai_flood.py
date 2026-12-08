@@ -905,7 +905,8 @@ def nearest_place_label(geom, grid: Grid, places=PLACES):
 # ---------------------------------------------------------------------------
 WARD_DIR = Path("data/raw/wards")
 WEB_DIR = Path("website/data")
-PERIODS = [(2016, 2018), (2018, 2020), (2020, 2023)]
+TREND_START = 2017   # growth baseline: first year of consistent building data (hazard baseline stays Dec 2015)
+PERIODS = [(2017, 2019), (2019, 2021), (2021, 2023)]
 
 
 def find_ward_file(folder=WARD_DIR):
@@ -967,7 +968,7 @@ def _cells(a, k, how="sum"):
     return r.sum(axis=(1, 3)) if how == "sum" else r.mean(axis=(1, 3))
 
 
-def cell_summary(grid: Grid, bld, nrsc, combined, radar, land, elev, gcc_points=None, cell_m=250):
+def cell_summary(grid: Grid, bld, nrsc, combined, radar, land, elev, gcc_points=None, cell_m=250, trend_start=None):
     """250 m cells for the web map: built-up hectares per year (total and on the NRSC 2015
     flood extent), flood shares, mean elevation, GCC reports. Returns a GeoDataFrame in EPSG:4326."""
     import geopandas as gpd
@@ -985,7 +986,8 @@ def cell_summary(grid: Grid, bld, nrsc, combined, radar, land, elev, gcc_points=
         b = np.nan_to_num(bld[y]["built"]) * land
         data[f"bu_{y}"] = _cells(b, k) * ha
         data[f"bf_{y}"] = _cells(b * nrsc, k) * ha
-    _, new = new_construction(bld[years[0]]["built"], bld[years[-1]]["built"], land)
+    t0 = trend_start if trend_start in bld else years[0]   # growth measured from the trend start year
+    _, new = new_construction(bld[t0]["built"], bld[years[-1]]["built"], land)
     data["new_ha"] = _cells(new.astype(float), k) * ha
     data["new_on_flood_ha"] = _cells((new & nrsc).astype(float), k) * ha
     if gcc_points is not None and len(gcc_points):
@@ -1011,9 +1013,11 @@ def cell_summary(grid: Grid, bld, nrsc, combined, radar, land, elev, gcc_points=
     return gdf
 
 
-def zone_summary(zones, zone_ras, bld, nrsc, land, periods=PERIODS):
+def zone_summary(zones, zone_ras, bld, nrsc, land, periods=PERIODS, trend_start=None):
     """Per zone (ward or 1 km cell): built-up km2 per year in total and on the NRSC 2015 flood
-    extent, new construction on flood land, and the change per period. Sorted as a watchlist."""
+    extent, new construction on flood land, and the change per period. Sorted as a watchlist.
+    trend_start: year the change and new construction are measured from (default: first year);
+    every year in bld still gets its own columns, so the web chart can show the full record."""
     n = len(zones)
     km2 = RES * RES / 1e6
     years = sorted(bld)
@@ -1024,7 +1028,7 @@ def zone_summary(zones, zone_ras, bld, nrsc, land, periods=PERIODS):
         b = np.nan_to_num(bld[y]["built"]) * land
         out[f"builtup_{y}_km2"] = zonal_sum(b, zone_ras, n) * km2
         out[f"builtup_flood_{y}_km2"] = zonal_sum(b * nrsc, zone_ras, n) * km2
-    f, l = years[0], years[-1]
+    f, l = (trend_start if trend_start in bld else years[0]), years[-1]   # change measured from the trend start
     out["flood_builtup_change_km2"] = out[f"builtup_flood_{l}_km2"] - out[f"builtup_flood_{f}_km2"]
     out["flood_builtup_change_pct"] = 100 * out.flood_builtup_change_km2 / out[f"builtup_flood_{f}_km2"].where(out[f"builtup_flood_{f}_km2"] > 0.01)
     _, new = new_construction(bld[f]["built"], bld[l]["built"], land)

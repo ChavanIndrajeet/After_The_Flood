@@ -75,7 +75,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-549078e436d6d2077e229bd36326b1fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-19dd01a5028141d3e39758efeb7d8013.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -355,24 +355,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="2edc9bdc" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>WEB <span class="op">=</span> cf.WEB_DIR<span class="op">;</span> WEB.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ref <span class="op">=</span> cf.load_reference_floods(grid)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>gcc <span class="op">=</span> pd.concat([ref[k][[<span class="st">'geometry'</span>]].assign(source<span class="op">=</span>k) <span class="cf">for</span> k <span class="kw">in</span> [<span class="st">'gcc_stagnation'</span>, <span class="st">'gcc_hotspots'</span>] <span class="cf">if</span> k <span class="kw">in</span> ref], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rasterio.features <span class="im">import</span> rasterize</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>WARD_FILE <span class="op">=</span> Path(<span class="st">'data/Wards/Wards.geojson'</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> gpd.read_file(WARD_FILE).to_crs(grid.crs)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> wards[wards[<span class="st">'Ward_No'</span>] <span class="op">&gt;</span> <span class="dv">0</span>].reset_index(drop<span class="op">=</span><span class="va">True</span>)          <span class="co"># ward 0 is not a GCC ward</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_name'</span>] <span class="op">=</span> wards[<span class="st">'Ward_No'</span>].astype(<span class="bu">int</span>).astype(<span class="bu">str</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_id'</span>] <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(wards) <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>zones <span class="op">=</span> wards[[<span class="st">'zone_id'</span>, <span class="st">'zone_name'</span>, <span class="st">'geometry'</span>]]</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>zras <span class="op">=</span> rasterize(<span class="bu">zip</span>(zones.geometry, zones.zone_id), out_shape<span class="op">=</span>grid.shape,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                 transform<span class="op">=</span>grid.transform, fill<span class="op">=</span><span class="dv">0</span>, dtype<span class="op">=</span><span class="st">'int32'</span>)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>zone_of <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(wards[<span class="st">'zone_name'</span>], wards[<span class="st">'Zone_Name'</span>].<span class="bu">str</span>.title()))</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>ZONE_KIND <span class="op">=</span> <span class="st">'ward'</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'zones:'</span>, <span class="bu">len</span>(zones), <span class="st">'GCC wards'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="two-baselines-why-the-trends-start-in-2017" class="level3">
+<h3 class="anchored" data-anchor-id="two-baselines-why-the-trends-start-in-2017">Two baselines: why the trends start in 2017</h3>
+<ul>
+<li><strong>Hazard baseline: the December 2015 flood.</strong> Every result is about land that flooded in 2015.</li>
+<li><strong>Growth baseline: 2017, the first year of consistent building data.</strong> Built-up area jumps about 15% citywide from 2016 to 2017, then grows 0-4% a year. The jump is <em>smaller</em> on 2015 flood land than elsewhere and appears on land that never flooded, so it points to a data effect (fewer Sentinel-2 images in 2016) rather than post-flood rebuilding.</li>
+<li><strong>2016 is kept for context:</strong> it stays in Notebook 02 and on the Monitor’s year slider (this notebook exports every year), but trend figures, the period comparison and the ward ranking are measured from 2017. Construction between the flood and 2017 is not lost: it is part of the 2017 stock on flood land; only its timing is unknown.</li>
+</ul>
+<div id="819870fb" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>TREND_START <span class="op">=</span> cf.TREND_START          <span class="co"># 2017: growth baseline (hazard baseline stays the Dec 2015 flood)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>PERIODS <span class="op">=</span> cf.PERIODS                  <span class="co"># (2017, 2019), (2019, 2021), (2021, 2023)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The map slider and the yearly charts keep every year (2016-2023) for context;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># growth, ward rankings, periods and headline numbers are measured from TREND_START.</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Slider years:'</span>, years, <span class="st">'| trend from'</span>, TREND_START, <span class="st">'| periods:'</span>, PERIODS)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Slider years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] | trend from 2017 | periods: [(2017, 2019), (2019, 2021), (2021, 2023)]</code></pre>
+</div>
+</div>
+<div id="2edc9bdc" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>WEB <span class="op">=</span> cf.WEB_DIR<span class="op">;</span> WEB.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ref <span class="op">=</span> cf.load_reference_floods(grid)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>gcc <span class="op">=</span> pd.concat([ref[k][[<span class="st">'geometry'</span>]].assign(source<span class="op">=</span>k) <span class="cf">for</span> k <span class="kw">in</span> [<span class="st">'gcc_stagnation'</span>, <span class="st">'gcc_hotspots'</span>] <span class="cf">if</span> k <span class="kw">in</span> ref], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rasterio.features <span class="im">import</span> rasterize</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>WARD_FILE <span class="op">=</span> Path(<span class="st">'data/Wards/Wards.geojson'</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> gpd.read_file(WARD_FILE).to_crs(grid.crs)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>wards <span class="op">=</span> wards[wards[<span class="st">'Ward_No'</span>] <span class="op">&gt;</span> <span class="dv">0</span>].reset_index(drop<span class="op">=</span><span class="va">True</span>)          <span class="co"># ward 0 is not a GCC ward</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_name'</span>] <span class="op">=</span> wards[<span class="st">'Ward_No'</span>].astype(<span class="bu">int</span>).astype(<span class="bu">str</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>wards[<span class="st">'zone_id'</span>] <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(wards) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>zones <span class="op">=</span> wards[[<span class="st">'zone_id'</span>, <span class="st">'zone_name'</span>, <span class="st">'geometry'</span>]]</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>zras <span class="op">=</span> rasterize(<span class="bu">zip</span>(zones.geometry, zones.zone_id), out_shape<span class="op">=</span>grid.shape,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>                 transform<span class="op">=</span>grid.transform, fill<span class="op">=</span><span class="dv">0</span>, dtype<span class="op">=</span><span class="st">'int32'</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>zone_of <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(wards[<span class="st">'zone_name'</span>], wards[<span class="st">'Zone_Name'</span>].<span class="bu">str</span>.title()))</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>ZONE_KIND <span class="op">=</span> <span class="st">'ward'</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'zones:'</span>, <span class="bu">len</span>(zones), <span class="st">'GCC wards'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>gcc_hotspots       327 features  (31523c86-0ad1-42f5-b4d1-297daa4bbcd6.kml)
 streets          7,884 features  (46d6c279-ae09-43a8-8691-7a5386f69e3a.kml)
@@ -381,22 +398,23 @@ gcc_stagnation     753 features  (db3840ff-9f33-43a3-b826-2f9dae1bcb78.kml)
 zones: 200 GCC wards</code></pre>
 </div>
 </div>
+</section>
 <section id="m-cells-map-slider" class="level2">
 <h2 class="anchored" data-anchor-id="m-cells-map-slider">250 m cells (map + slider)</h2>
-<div id="19276aff" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> cf.cell_summary(grid, bld, nrsc, hazards[<span class="st">'Combined 2015 (any source)'</span>], hazards[<span class="st">'Radar 6 Dec 2015'</span>], land, aux[<span class="st">'elev'</span>], gcc)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># attach the zone each cell centre falls in</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>inv <span class="op">=</span> <span class="op">~</span>grid.transform</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>cent <span class="op">=</span> cells.geometry.centroid</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>zid <span class="op">=</span> [zras[<span class="bu">min</span>(<span class="bu">int</span>((<span class="op">~</span>grid.transform <span class="op">*</span> (p.x, p.y))[<span class="dv">1</span>]), grid.height <span class="op">-</span> <span class="dv">1</span>), <span class="bu">min</span>(<span class="bu">int</span>((<span class="op">~</span>grid.transform <span class="op">*</span> (p.x, p.y))[<span class="dv">0</span>]), grid.width <span class="op">-</span> <span class="dv">1</span>)] <span class="cf">for</span> p <span class="kw">in</span> cent]</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>name_of <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(zones.zone_id, zones.zone_name))</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>cells[<span class="st">'zone'</span>] <span class="op">=</span> [name_of.get(z, <span class="st">''</span>) <span class="cf">for</span> z <span class="kw">in</span> zid]</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(cells, WEB<span class="op">/</span><span class="st">'cells_250m.geojson'</span>, precision<span class="op">=</span><span class="dv">4</span>)   <span class="co"># ~10 m coordinate precision is plenty for 250 m cells</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>cells.drop(columns<span class="op">=</span><span class="st">'geometry'</span>).describe().T[[<span class="st">'mean'</span>, <span class="st">'max'</span>]].<span class="bu">round</span>(<span class="dv">2</span>).head(<span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="19276aff" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> cf.cell_summary(grid, bld, nrsc, hazards[<span class="st">'Combined 2015 (any source)'</span>], hazards[<span class="st">'Radar 6 Dec 2015'</span>], land, aux[<span class="st">'elev'</span>], gcc, trend_start<span class="op">=</span>TREND_START)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># attach the zone each cell centre falls in</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>inv <span class="op">=</span> <span class="op">~</span>grid.transform</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>cent <span class="op">=</span> cells.geometry.centroid</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>zid <span class="op">=</span> [zras[<span class="bu">min</span>(<span class="bu">int</span>((<span class="op">~</span>grid.transform <span class="op">*</span> (p.x, p.y))[<span class="dv">1</span>]), grid.height <span class="op">-</span> <span class="dv">1</span>), <span class="bu">min</span>(<span class="bu">int</span>((<span class="op">~</span>grid.transform <span class="op">*</span> (p.x, p.y))[<span class="dv">0</span>]), grid.width <span class="op">-</span> <span class="dv">1</span>)] <span class="cf">for</span> p <span class="kw">in</span> cent]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>name_of <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(zones.zone_id, zones.zone_name))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>cells[<span class="st">'zone'</span>] <span class="op">=</span> [name_of.get(z, <span class="st">''</span>) <span class="cf">for</span> z <span class="kw">in</span> zid]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(cells, WEB<span class="op">/</span><span class="st">'cells_250m.geojson'</span>, precision<span class="op">=</span><span class="dv">4</span>)   <span class="co"># ~10 m coordinate precision is plenty for 250 m cells</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>cells.drop(columns<span class="op">=</span><span class="st">'geometry'</span>).describe().T[[<span class="st">'mean'</span>, <span class="st">'max'</span>]].<span class="bu">round</span>(<span class="dv">2</span>).head(<span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>wrote website/data/cells_250m.geojson (10.70 MB, 17,266 features)</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
 
@@ -478,13 +496,13 @@ zones: 200 GCC wards</code></pre>
 </section>
 <section id="zones-and-watchlist" class="level2">
 <h2 class="anchored" data-anchor-id="zones-and-watchlist">Zones and watchlist</h2>
-<div id="c7e49680" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>zs <span class="op">=</span> cf.zone_summary(zones, zras, bld, nrsc, land)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'gcc_zone'</span>] <span class="op">=</span> zs[<span class="st">'zone_name'</span>].<span class="bu">map</span>(zone_of)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'label'</span>] <span class="op">=</span> <span class="st">'Ward '</span> <span class="op">+</span> zs[<span class="st">'zone_name'</span>] <span class="op">+</span> <span class="st">' · '</span> <span class="op">+</span> zs[<span class="st">'gcc_zone'</span>]</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(zs, WEB<span class="op">/</span><span class="st">'zones.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>, simplify_m<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>zs.drop(columns<span class="op">=</span><span class="st">'geometry'</span>).to_csv(WEB<span class="op">/</span><span class="st">'watchlist.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>zs[[<span class="st">'rank'</span>, <span class="st">'label'</span>, <span class="st">'flood_builtup_change_km2'</span>, <span class="st">'new_on_flood_km2'</span>]].head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c7e49680" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>zs <span class="op">=</span> cf.zone_summary(zones, zras, bld, nrsc, land, periods<span class="op">=</span>PERIODS, trend_start<span class="op">=</span>TREND_START)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'gcc_zone'</span>] <span class="op">=</span> zs[<span class="st">'zone_name'</span>].<span class="bu">map</span>(zone_of)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>zs[<span class="st">'label'</span>] <span class="op">=</span> <span class="st">'Ward '</span> <span class="op">+</span> zs[<span class="st">'zone_name'</span>] <span class="op">+</span> <span class="st">' · '</span> <span class="op">+</span> zs[<span class="st">'gcc_zone'</span>]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(zs, WEB<span class="op">/</span><span class="st">'zones.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>, simplify_m<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>zs.drop(columns<span class="op">=</span><span class="st">'geometry'</span>).to_csv(WEB<span class="op">/</span><span class="st">'watchlist.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>zs[[<span class="st">'rank'</span>, <span class="st">'label'</span>, <span class="st">'flood_builtup_change_km2'</span>, <span class="st">'new_on_flood_km2'</span>]].head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>wrote website/data/zones.geojson (0.39 MB, 200 features)</code></pre>
 </div>
@@ -492,7 +510,7 @@ zones: 200 GCC wards</code></pre>
 <pre><code>/opt/anaconda3/envs/geospatial/lib/python3.14/site-packages/shapely/constructive.py:1177: RuntimeWarning: invalid value encountered in simplify_preserve_topology
   return lib.simplify_preserve_topology(geometry, tolerance, **kwargs)</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 
 
@@ -510,72 +528,72 @@ zones: 200 GCC wards</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>1</td>
-<td>Ward 177 · Adyar</td>
-<td>0.1165</td>
-<td>0.0765</td>
+<td>Ward 22 · Madhavaram</td>
+<td>0.0752</td>
+<td>0.1029</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>2</td>
-<td>Ward 22 · Madhavaram</td>
-<td>0.1021</td>
-<td>0.1330</td>
+<td>Ward 17 · Manali</td>
+<td>0.0640</td>
+<td>0.0837</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
 <td>3</td>
-<td>Ward 64 · Thiru-Vi-Ka-Nagar</td>
-<td>0.0985</td>
-<td>0.1001</td>
+<td>Ward 100 · Annanagar</td>
+<td>0.0480</td>
+<td>0.0610</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
 <td>4</td>
-<td>Ward 100 · Annanagar</td>
-<td>0.0884</td>
-<td>0.1003</td>
+<td>Ward 188 · Perungudi</td>
+<td>0.0458</td>
+<td>0.0563</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
 <td>5</td>
-<td>Ward 17 · Manali</td>
-<td>0.0793</td>
-<td>0.1057</td>
+<td>Ward 64 · Thiru-Vi-Ka-Nagar</td>
+<td>0.0411</td>
+<td>0.0465</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">5</th>
 <td>6</td>
-<td>Ward 34 · Tondiarpet</td>
-<td>0.0773</td>
-<td>0.0755</td>
+<td>Ward 177 · Adyar</td>
+<td>0.0396</td>
+<td>0.0258</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">6</th>
 <td>7</td>
-<td>Ward 179 · Adyar</td>
-<td>0.0751</td>
-<td>0.0666</td>
+<td>Ward 19 · Manali</td>
+<td>0.0382</td>
+<td>0.0625</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">7</th>
 <td>8</td>
-<td>Ward 127 · Kodambakkam</td>
-<td>0.0719</td>
-<td>0.0831</td>
+<td>Ward 198 · Sozhinganallur</td>
+<td>0.0363</td>
+<td>0.0475</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">8</th>
 <td>9</td>
-<td>Ward 23 · Madhavaram</td>
-<td>0.0716</td>
-<td>0.0942</td>
+<td>Ward 86 · Ambattur</td>
+<td>0.0363</td>
+<td>0.0487</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">9</th>
 <td>10</td>
-<td>Ward 188 · Perungudi</td>
-<td>0.0695</td>
-<td>0.0747</td>
+<td>Ward 34 · Tondiarpet</td>
+<td>0.0311</td>
+<td>0.0386</td>
 </tr>
 </tbody>
 </table>
@@ -586,27 +604,20 @@ zones: 200 GCC wards</code></pre>
 </section>
 <section id="flood-layers-simplified-for-the-web" class="level2">
 <h2 class="anchored" data-anchor-id="flood-layers-simplified-for-the-web">2015 flood layers (simplified for the web)</h2>
-<div id="7f84b109" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely.geometry <span class="im">import</span> box</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>study <span class="op">=</span> gpd.GeoDataFrame(geometry<span class="op">=</span>[box(<span class="op">*</span>grid.bounds)], crs<span class="op">=</span>grid.crs)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>nr <span class="op">=</span> gpd.clip(ref[<span class="st">'nrsc'</span>][[<span class="st">'geometry'</span>]], study).dissolve().explode(index_parts<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>nr <span class="op">=</span> nr[nr.area <span class="op">&gt;</span> <span class="dv">2500</span>]   <span class="co"># drop slivers under 0.25 ha</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(nr, WEB<span class="op">/</span><span class="st">'flood_nrsc_2015.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>, simplify_m<span class="op">=</span><span class="dv">20</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> gpd.clip(ref[<span class="st">'streets'</span>][[<span class="st">'geometry'</span>]], study)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(st, WEB<span class="op">/</span><span class="st">'flood_streets_2015.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>, simplify_m<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(gpd.clip(gcc, study), WEB<span class="op">/</span><span class="st">'gcc_reports_2015.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="7f84b109" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely.geometry <span class="im">import</span> box</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>study <span class="op">=</span> gpd.GeoDataFrame(geometry<span class="op">=</span>[box(<span class="op">*</span>grid.bounds)], crs<span class="op">=</span>grid.crs)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>nr <span class="op">=</span> gpd.clip(ref[<span class="st">'nrsc'</span>][[<span class="st">'geometry'</span>]], study).dissolve().explode(index_parts<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>nr <span class="op">=</span> nr[nr.area <span class="op">&gt;</span> <span class="dv">2500</span>]   <span class="co"># drop slivers under 0.25 ha</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(nr, WEB<span class="op">/</span><span class="st">'flood_nrsc_2015.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>, simplify_m<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> gpd.clip(ref[<span class="st">'streets'</span>][[<span class="st">'geometry'</span>]], study)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(st, WEB<span class="op">/</span><span class="st">'flood_streets_2015.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>, simplify_m<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>cf.write_geojson(gpd.clip(gcc, study), WEB<span class="op">/</span><span class="st">'gcc_reports_2015.geojson'</span>, precision<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>/opt/anaconda3/envs/geospatial/lib/python3.14/site-packages/shapely/set_operations.py:168: RuntimeWarning: invalid value encountered in intersection
-  return lib.intersection(a, b, **kwargs)</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>wrote website/data/flood_nrsc_2015.geojson (0.98 MB, 1,893 features)
-wrote website/data/flood_streets_2015.geojson (1.31 MB, 7,787 features)
-wrote website/data/gcc_reports_2015.geojson (0.15 MB, 1,080 features)</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/opt/anaconda3/envs/geospatial/lib/python3.14/site-packages/shapely/set_operations.py:553: RuntimeWarning: invalid value encountered in unary_union
+  return lib.intersection(a, b, **kwargs)
+/opt/anaconda3/envs/geospatial/lib/python3.14/site-packages/shapely/set_operations.py:553: RuntimeWarning: invalid value encountered in unary_union
   return lib.unary_union(collections, **kwargs)
 /opt/anaconda3/envs/geospatial/lib/python3.14/site-packages/shapely/constructive.py:1177: RuntimeWarning: invalid value encountered in simplify_preserve_topology
   return lib.simplify_preserve_topology(geometry, tolerance, **kwargs)
@@ -615,35 +626,40 @@ wrote website/data/gcc_reports_2015.geojson (0.15 MB, 1,080 features)</code></pr
 /opt/anaconda3/envs/geospatial/lib/python3.14/site-packages/shapely/constructive.py:1177: RuntimeWarning: invalid value encountered in simplify_preserve_topology
   return lib.simplify_preserve_topology(geometry, tolerance, **kwargs)</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-stdout">
+<pre><code>wrote website/data/flood_nrsc_2015.geojson (0.98 MB, 1,893 features)
+wrote website/data/flood_streets_2015.geojson (1.31 MB, 7,787 features)
+wrote website/data/gcc_reports_2015.geojson (0.15 MB, 1,080 features)</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>PosixPath('website/data/gcc_reports_2015.geojson')</code></pre>
 </div>
 </div>
 </section>
 <section id="city-summary-city.json" class="level2">
 <h2 class="anchored" data-anchor-id="city-summary-city.json">City summary (<code>city.json</code>)</h2>
-<div id="bb30321b" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>ye <span class="op">=</span> cf.yearly_exposure(bld, nrsc, land)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>pc <span class="op">=</span> cf.period_comparison(bld, nrsc, land)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>fc <span class="op">=</span> cf.fair_comparison(bld[first][<span class="st">'built'</span>], bld[last][<span class="st">'built'</span>], {MAIN: nrsc}, land).iloc[<span class="dv">0</span>]</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> {</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'title'</span>: <span class="st">'After the Flood: Chennai Flood-Growth Monitor'</span>,</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'years'</span>: years, <span class="st">'zone_kind'</span>: ZONE_KIND, <span class="st">'building_method'</span>: method,</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'flood_nrsc_km2'</span>: <span class="bu">round</span>(cf.area_km2(nrsc), <span class="dv">1</span>),</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'flood_any_km2'</span>: <span class="bu">round</span>(cf.area_km2(hazards[<span class="st">'Combined 2015 (any source)'</span>]), <span class="dv">1</span>),</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'yearly'</span>: ye.to_dict(orient<span class="op">=</span><span class="st">'records'</span>),</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'periods'</span>: pc.to_dict(orient<span class="op">=</span><span class="st">'records'</span>),</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'whole_period'</span>: {<span class="st">'new_on_flood_km2'</span>: <span class="bu">float</span>(fc.new_construction_km2), <span class="st">'ratio'</span>: <span class="bu">float</span>(fc.ratio),</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'pct_of_new_construction'</span>: <span class="bu">float</span>(fc.pct_of_new_construction), <span class="st">'pct_of_buildable_land'</span>: <span class="bu">float</span>(fc.pct_of_buildable_land)},</span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'caveats'</span>: [<span class="st">'2015 flood only (NRSC extent, ~100 m detail)'</span>, <span class="st">'Building data are model estimates and noisy year to year'</span>,</span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>                <span class="st">'For planning screening, not property-level flood risk'</span>],</span>
-<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'sources'</span>: {<span class="st">'flood'</span>: <span class="st">'NRSC 2015 flood extent, crowd-sourced flooded streets, GCC reports (OpenCity Chennai Floods 2015 Data)'</span>,</span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>                <span class="st">'radar'</span>: <span class="st">'Sentinel-1 RTC via Microsoft Planetary Computer'</span>, <span class="st">'buildings'</span>: <span class="st">'Google Open Buildings 2.5D Temporal (2016-2023)'</span>,</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>                <span class="st">'terrain'</span>: <span class="st">'Copernicus DEM 30 m'</span>, <span class="st">'water_history'</span>: <span class="st">'JRC Global Surface Water'</span>}}</span>
-<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>(WEB<span class="op">/</span><span class="st">'city.json'</span>).write_text(json.dumps(city, indent<span class="op">=</span><span class="dv">1</span>, default<span class="op">=</span><span class="bu">float</span>))</span>
-<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'wrote'</span>, WEB<span class="op">/</span><span class="st">'city.json'</span>)</span>
-<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> <span class="bu">sorted</span>(WEB.iterdir()): <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">:32s}</span><span class="ss"> </span><span class="sc">{</span>f<span class="sc">.</span>stat()<span class="sc">.</span>st_size <span class="op">/</span> <span class="fl">1e6</span><span class="sc">:6.2f}</span><span class="ss"> MB'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="bb30321b" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ye <span class="op">=</span> cf.yearly_exposure(bld, nrsc, land)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>pc <span class="op">=</span> cf.period_comparison(bld, nrsc, land, periods<span class="op">=</span>PERIODS)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>fc <span class="op">=</span> cf.fair_comparison(bld[TREND_START][<span class="st">'built'</span>], bld[last][<span class="st">'built'</span>], {MAIN: nrsc}, land).iloc[<span class="dv">0</span>]</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> {</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'title'</span>: <span class="st">'After the Flood: Chennai Flood-Growth Monitor'</span>,</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'years'</span>: years, <span class="st">'trend_start'</span>: TREND_START, <span class="st">'zone_kind'</span>: ZONE_KIND, <span class="st">'building_method'</span>: method,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'flood_nrsc_km2'</span>: <span class="bu">round</span>(cf.area_km2(nrsc), <span class="dv">1</span>),</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'flood_any_km2'</span>: <span class="bu">round</span>(cf.area_km2(hazards[<span class="st">'Combined 2015 (any source)'</span>]), <span class="dv">1</span>),</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'yearly'</span>: ye.to_dict(orient<span class="op">=</span><span class="st">'records'</span>),</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'periods'</span>: pc.to_dict(orient<span class="op">=</span><span class="st">'records'</span>),</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'whole_period'</span>: {<span class="st">'new_on_flood_km2'</span>: <span class="bu">float</span>(fc.new_construction_km2), <span class="st">'ratio'</span>: <span class="bu">float</span>(fc.ratio),</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'pct_of_new_construction'</span>: <span class="bu">float</span>(fc.pct_of_new_construction), <span class="st">'pct_of_buildable_land'</span>: <span class="bu">float</span>(fc.pct_of_buildable_land)},</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'caveats'</span>: [<span class="ss">f'Trends measured from </span><span class="sc">{</span>TREND_START<span class="sc">}</span><span class="ss">; 2016 shown for context (likely under-detects buildings)'</span>, <span class="st">'2015 flood only (NRSC extent, ~100 m detail)'</span>, <span class="st">'Building data are model estimates and noisy year to year'</span>,</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>                <span class="st">'For planning screening, not property-level flood risk'</span>],</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'sources'</span>: {<span class="st">'flood'</span>: <span class="st">'NRSC 2015 flood extent, crowd-sourced flooded streets, GCC reports (OpenCity Chennai Floods 2015 Data)'</span>,</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>                <span class="st">'radar'</span>: <span class="st">'Sentinel-1 RTC via Microsoft Planetary Computer'</span>, <span class="st">'buildings'</span>: <span class="st">'Google Open Buildings 2.5D Temporal (2016-2023)'</span>,</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>                <span class="st">'terrain'</span>: <span class="st">'Copernicus DEM 30 m'</span>, <span class="st">'water_history'</span>: <span class="st">'JRC Global Surface Water'</span>}}</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>(WEB<span class="op">/</span><span class="st">'city.json'</span>).write_text(json.dumps(city, indent<span class="op">=</span><span class="dv">1</span>, default<span class="op">=</span><span class="bu">float</span>))</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'wrote'</span>, WEB<span class="op">/</span><span class="st">'city.json'</span>)</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> <span class="bu">sorted</span>(WEB.iterdir()): <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">:32s}</span><span class="ss"> </span><span class="sc">{</span>f<span class="sc">.</span>stat()<span class="sc">.</span>st_size <span class="op">/</span> <span class="fl">1e6</span><span class="sc">:6.2f}</span><span class="ss"> MB'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>wrote website/data/city.json
 cells_250m.geojson                10.70 MB

@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-549078e436d6d2077e229bd36326b1fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-19dd01a5028141d3e39758efeb7d8013.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -159,13 +159,13 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="hero">
 <div class="eyebrow">
-Chennai · December 2015 flood · building growth <span class="num" data-k="first">2016</span>–<span class="num" data-k="last">2023</span>
+Chennai · December 2015 flood · building growth <span class="num" data-k="data_first">2016</span>–<span class="num" data-k="last">2023</span>
 </div>
 <section id="is-chennai-still-building-where-the-water-stood" class="level1">
 <h1>Is Chennai still building where the water stood?</h1>
 <p>The <strong>Flood-Growth Monitor</strong> shows, ward by ward, where built-up area is growing on land that flooded in December 2015, so planners can flag those areas for development control and the city’s growth plan.</p>
 <div class="btn-row">
-<p><a class="btn-main" href="website/monitor.html">Open the Flood-Growth Monitor →</a> <a class="btn-alt" href="website/process.html">How it was made</a></p>
+<p><a class="btn-main" href="website/monitor.html">Open the Flood-Growth Monitor</a> <a class="btn-alt" href="website/process.html">How it was made</a></p>
 </div>
 </section>
 </div>
@@ -182,18 +182,18 @@ of the study area inside the official 2015 flood extent (NRSC)
 </div>
 <div class="kpi red">
 <div class="v">
-<span class="num" data-k="bf_first">31.2</span> → <span class="num" data-k="bf_last">38.1</span> km²
+<span class="num" data-k="bf_first">–</span> → <span class="num" data-k="bf_last">–</span> km²
 </div>
 <div class="l">
-built-up area on 2015 flood land, <span class="num" data-k="first">2016</span>–<span class="num" data-k="last">2023</span> (<span class="num" data-k="bf_pct">+22%</span>)
+built-up area on 2015 flood land, <span class="num" data-k="first">2017</span>–<span class="num" data-k="last">2023</span> (<span class="num" data-k="bf_pct">–</span>)
 </div>
 </div>
 <div class="kpi red">
 <div class="v">
-<span class="num" data-k="new_flood">7.4</span> km²
+<span class="num" data-k="new_flood">–</span> km²
 </div>
 <div class="l">
-of new construction on 2015 flood land, <span class="num" data-k="ratio">1.15</span>× what its share of buildable land would predict
+of new construction on 2015 flood land since <span class="num" data-k="first">2017</span>, <span class="num" data-k="ratio">–</span>× what its share of buildable land would predict
 </div>
 </div>
 <div class="kpi">
@@ -201,11 +201,12 @@ of new construction on 2015 flood land, <span class="num" data-k="ratio">1.15</s
 <span class="num" data-k="nwards">200</span> wards
 </div>
 <div class="l">
-ranked in the watchlist; top: <span class="num" data-k="top1">Ward 177 · Adyar</span>
+ranked in the watchlist; top: <span class="num" data-k="top1">–</span>
 </div>
 </div>
 </div>
-<p><strong>In short:</strong> after the 2015 flood, Chennai kept building on the land that flooded, at about the same rate as on any other buildable land. The flood did not steer growth away. By period, the ratio of new construction on flood land to its share of buildable land was <span class="num" data-k="periods">2016–2018: 1.25 · 2018–2020: 1.09 · 2020–2023: 1.11</span> (above 1 means more than expected).</p>
+<p><strong>In short:</strong> after the 2015 flood, Chennai kept building on the land that flooded, at about the same rate as on any other buildable land. The flood did not steer growth away. By period, the ratio of new construction on flood land to its share of buildable land was <span class="num" data-k="periods">–</span> (above 1 means more than expected).</p>
+<p>Trends are measured from <span class="num" data-k="first">2017</span>, the first year of consistent building data; <span class="num" data-k="data_first">2016</span> is shown in the Monitor for context. The December 2015 flood remains the hazard baseline (<a href="./website/appendix.html#two-baselines-why-the-trend-starts-in-2017">why</a>).</p>
 </section>
 <section id="what-a-planning-team-can-do-with-it" class="level2">
 <h2 class="anchored" data-anchor-id="what-a-planning-team-can-do-with-it">What a planning team can do with it</h2>
@@ -234,7 +235,7 @@ Download the full ward watchlist as a CSV for development-control reviews, ward 
 <h2 class="anchored" data-anchor-id="how-it-was-built">How it was built</h2>
 <ol type="1">
 <li><strong>Mapped the December 2015 flood:</strong> Sentinel-1 radar through the Planetary Computer API, combined with the NRSC flood extent and crowd-reported flooded streets, and checked against 1,080 independent GCC flood reports.</li>
-<li><strong>Measured growth 2016–2023:</strong> Google Open Buildings 2.5D Temporal, every 0.5 m pixel summed into a 10 m grid.</li>
+<li><strong>Measured growth 2016–2023:</strong> Google Open Buildings 2.5D Temporal, every 0.5 m pixel summed into a 10 m grid; trends measured from 2017.</li>
 <li><strong>Overlaid the two:</strong> built-up area on flood land each year, and a fair comparison of new construction against buildable land near existing buildings.</li>
 <li><strong>Built the Monitor:</strong> wards and 250 m cells exported for a web map.</li>
 </ol>

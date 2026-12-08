@@ -28,8 +28,8 @@ website:
   repo-url: https://github.com/ChavanIndrajeet/After_The_Flood
   page-navigation: true
   navbar:
-    background: "#13233A"
-    foreground: "#F5F3EE"
+    background: "#1D5B8C"
+    foreground: "#FBFBF8"
     left:
       - href: index.qmd
         text: Home
@@ -67,4 +67,4 @@ format:
     smooth-scroll: true
     code-overflow: wrap
     fig-align: center
-    mainfont: "Inter, Helvetica, Arial, sans-serif"
+    mainfont: '"Times New Roman", "Tinos", Times, serif'

@@ -26,7 +26,9 @@
     return;
   }
   const years = city.years;
-  const first = years[0];
+  const first = years[0];                                   // first year on the slider (context)
+  const T0 = city.trend_start && years.includes(city.trend_start) ? city.trend_start : first;   // growth baseline
+  const t0i = years.indexOf(T0);
   let yi = years.length - 1;
   const Y = () => years[yi];
   const byYear = Object.fromEntries(city.yearly.map((r) => [r.year, r]));
@@ -55,6 +57,12 @@
       s += `<line x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}" stroke="#EEF0F3"/>`;
       s += `<text x="${L - 4}" y="${sy(v) + 4}" font-size="10" text-anchor="end" fill="#5A6475">${opts.fmt(v)}</text>`;
     });
+    if (opts.start > 0) {   // years before the growth baseline: shaded, context only
+      const xe = (sx(opts.start - 1) + sx(opts.start)) / 2;
+      s += `<rect x="${L}" y="${T}" width="${xe - L}" height="${H - T - B}" fill="#EEF0F3"><title>Before ${xs[opts.start]}: context only</title></rect>`;
+      s += `<line x1="${xe}" x2="${xe}" y1="${T}" y2="${H - B}" stroke="#8A94A3" stroke-dasharray="3 3"/>`;
+      s += `<text x="${xe + 4}" y="${T + 9}" font-size="9" fill="#5A6475">trend from ${xs[opts.start]}</text>`;
+    }
     xs.forEach((x, i) => { s += `<text x="${sx(i)}" y="${H - 6}" font-size="10" text-anchor="middle" fill="#5A6475">${String(x).slice(2)}</text>`; });
     s += `<polyline points="${pts}" fill="none" stroke="${opts.color}" stroke-width="2.5"/>`;
     ys.forEach((v, i) => {
@@ -73,36 +81,45 @@
     let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ratio of new construction on flood land by period">`;
     periods.forEach((p, i) => {
       const x = L + i * bw + bw * 0.18, w = bw * 0.64;
-      const col = p.ratio > 1 ? "#C8321F" : "#4393C3";
+      const col = p.ratio > 1 ? "#C8321F" : "#2B5C8F";
       s += `<rect x="${x}" y="${sy(p.ratio)}" width="${w}" height="${sy(0) - sy(p.ratio)}" fill="${col}" rx="3"><title>${p.period}: ratio ${p.ratio}, ${p.new_on_flood_km2_per_year} km²/yr on flood land</title></rect>`;
-      s += `<text x="${x + w / 2}" y="${sy(p.ratio) - 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#13233A">${p.ratio.toFixed(2)}</text>`;
+      s += `<text x="${x + w / 2}" y="${sy(p.ratio) - 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942">${p.ratio.toFixed(2)}</text>`;
       s += `<text x="${x + w / 2}" y="${H - 8}" font-size="10" text-anchor="middle" fill="#5A6475">${p.period.replace("-", "–")}</text>`;
     });
-    s += `<line x1="${L}" x2="${W - R}" y1="${sy(1)}" y2="${sy(1)}" stroke="#13233A" stroke-dasharray="4 3"/>`;
+    s += `<line x1="${L}" x2="${W - R}" y1="${sy(1)}" y2="${sy(1)}" stroke="#0F2942" stroke-dasharray="4 3"/>`;
     s += `<text x="${L - 4}" y="${sy(1) + 4}" font-size="10" text-anchor="end" fill="#5A6475">1.0</text>`;
     el.innerHTML = s + "</svg>";
   }
 
   /* ---------- side panel ---------- */
   function updateCity() {
-    const r = byYear[Y()], r0 = byYear[first];
+    const r = byYear[Y()], r0 = byYear[T0];
     $("yearlabel").textContent = Y();
     $("s-flood").textContent = fmt1(r.builtup_on_flood_km2) + " km²";
     $("s-flood-l").textContent = `built-up on 2015 flood land, ${Y()}`;
     const d = r.builtup_on_flood_km2 - r0.builtup_on_flood_km2;
     const pct = (100 * d) / r0.builtup_on_flood_km2;
-    $("s-change").textContent = Y() === first ? "–" : `${sign(d)} km²`;
-    $("s-change-l").textContent = Y() === first ? "pick a later year" : `since ${first} (${pct >= 0 ? "+" : ""}${pct.toFixed(0)}%; whole area ${(r.index_all - 100 >= 0 ? "+" : "")}${(r.index_all - 100).toFixed(0)}%)`;
-    lineChart($("c-city"), years, years.map((y) => byYear[y].builtup_on_flood_km2), { mark: yi, color: "#C8321F", fmt: (v) => v.toFixed(0), label: "Built-up area on 2015 flood land by year" });
+    const allPct = (100 * (r.builtup_km2 - r0.builtup_km2)) / r0.builtup_km2;
+    if (Y() <= T0) {
+      $("s-change").textContent = "–";
+      $("s-change-l").textContent = Y() < T0 ? `${Y()} is shown for context; growth is measured from ${T0}` : `growth is measured from ${T0}: pick a later year`;
+    } else {
+      $("s-change").textContent = `${sign(d)} km²`;
+      $("s-change-l").textContent = `since ${T0} (${pct >= 0 ? "+" : ""}${pct.toFixed(0)}%; whole area ${allPct >= 0 ? "+" : ""}${allPct.toFixed(0)}%)`;
+    }
+    lineChart($("c-city"), years, years.map((y) => byYear[y].builtup_on_flood_km2), { mark: yi, start: t0i, color: "#C8321F", fmt: (v) => v.toFixed(0), label: "Built-up area on 2015 flood land by year" });
   }
   periodChart($("c-periods"), city.periods);
 
-  // Flag a suspicious first-year jump (e.g. 2016 -> 2017) so planners read early changes with care
-  if (years.length > 1) {
+  // Explain the two baselines when the trend starts after the first slider year
+  if (T0 > first) {
+    const jump = (100 * (byYear[T0].builtup_km2 - byYear[first].builtup_km2)) / byYear[first].builtup_km2;
+    $("warn2016").innerHTML = `<div class="warn"><b>${first} is shown for context.</b> Trends are measured from ${T0}, the first year of consistent building data. Built-up area jumps ${jump.toFixed(0)}% from ${first} to ${T0} across the whole city, which points to a data effect rather than post-flood rebuilding. The December 2015 flood remains the hazard baseline. <a href="appendix.html#two-baselines-why-the-trend-starts-in-2017">Why</a></div>`;
+  } else if (years.length > 1) {   // no trend start given: flag a suspicious first-year jump
     const jump = byYear[years[1]].index_all - 100;
     const later = years.length > 2 ? (byYear[last()].index_all / byYear[years[1]].index_all - 1) * 100 / (years.length - 2) : 0;
     if (jump > 3 * Math.max(later, 0.5)) {
-      $("warn2016").innerHTML = `<div class="warn"><b>Read ${first} with care.</b> Built-up area jumps ${jump.toFixed(0)}% from ${first} to ${years[1]}, then grows about ${later.toFixed(1)}% a year. The ${first} building data may under-detect buildings, so changes measured from ${first} are likely overstated. <a href="appendix.html#the-2016-2017-jump">Details</a></div>`;
+      $("warn2016").innerHTML = `<div class="warn"><b>Read ${first} with care.</b> Built-up area jumps ${jump.toFixed(0)}% from ${first} to ${years[1]}, then grows about ${later.toFixed(1)}% a year. Changes measured from ${first} are likely overstated. <a href="appendix.html">Details</a></div>`;
     }
   }
   function last() { return years[years.length - 1]; }
@@ -123,9 +140,10 @@
     const vals = years.map((y) => (p[`builtup_flood_${y}_km2`] || 0) * 100);
     $("ward-detail").style.display = "block";
     $("wd-title").textContent = `${p.label} · #${p.rank} of ${wards.length}`;
-    $("wd-change").textContent = `${sign(vals[yi] - vals[0])} ha`;
+    $("wd-change").textContent = yi > t0i ? `${sign(vals[yi] - vals[t0i])} ha` : "–";
+    $("wd-change-l").textContent = yi > t0i ? `change in built-up on flood land, ${T0}–${Y()}` : `growth is measured from ${T0}`;
     $("wd-flood").textContent = `${Math.round((100 * p.flood_land_km2) / p.land_km2)}%`;
-    lineChart($("c-ward"), years, vals, { mark: yi, color: "#C8321F", fmt: (v) => v.toFixed(0), label: `Built-up area on 2015 flood land in ${p.label}` });
+    lineChart($("c-ward"), years, vals, { mark: yi, start: t0i, color: "#C8321F", fmt: (v) => v.toFixed(0), label: `Built-up area on 2015 flood land in ${p.label}` });
   }
 
   function bboxOf(geom) {
@@ -161,9 +179,9 @@
 
   const METRICS = {
     growth: {
-      value: () => ["-", ["get", `bf_${Y()}`], ["get", `bf_${first}`]], min: 0.02,
+      value: () => ["-", ["get", `bf_${Y()}`], ["get", `bf_${T0}`]], min: 0.02,
       stops: [[0.02, "#FEE8C8"], [0.25, "#FDBB84"], [0.75, "#FC8D59"], [1.5, "#D7301F"], [3, "#7F0000"]],
-      title: () => `Growth in built-up area on 2015 flood land, ${first}–${Y()}`, unit: "ha per 250 m cell"
+      title: () => `Growth in built-up area on 2015 flood land, ${T0}–${Y()}`, unit: "ha per 250 m cell"
     },
     flood: {
       value: () => ["get", `bf_${Y()}`], min: 0.05,
@@ -176,7 +194,8 @@
       title: () => `All built-up area, ${Y()}`, unit: "ha per 250 m cell (max 6.25)"
     }
   };
-  const metric = () => METRICS[$("metric").value];
+  // Before the trend start there is no growth to show: fall back to built-up on flood land
+  const metric = () => ($("metric").value === "growth" && Y() <= T0) ? Object.assign({}, METRICS.flood, { note: `Growth is measured from ${T0}; showing built-up area on flood land for ${Y()}.` }) : METRICS[$("metric").value];
 
   function paintCells() {
     if (!map.getLayer("cells")) return;
@@ -186,7 +205,7 @@
     map.setPaintProperty("cells", "fill-color", ramp);
     map.setFilter("cells", [">", v, m.min]);
     const grad = m.stops.map(([, c]) => c).join(",");
-    $("legend").innerHTML = `<b>${m.title()}</b><div class="bar" style="background:linear-gradient(90deg,${grad})"></div><div class="ends"><span>${m.stops[0][0]}</span><span>${m.stops[m.stops.length - 1][0]}+</span></div><div style="color:#5A6475">${m.unit}</div>`;
+    $("legend").innerHTML = `<b>${m.title()}</b><div class="bar" style="background:linear-gradient(90deg,${grad})"></div><div class="ends"><span>${m.stops[0][0]}</span><span>${m.stops[m.stops.length - 1][0]}+</span></div><div style="color:#5A6475">${m.unit}</div>${m.note ? `<div style="color:#5A6475;margin-top:0.2rem"><i>${m.note}</i></div>` : ""}`;
   }
 
   function addLayers() {
@@ -196,13 +215,13 @@
     map.addSource("streets", { type: "geojson", data: DATA + "flood_streets_2015.geojson" });
     map.addSource("gcc", { type: "geojson", data: DATA + "gcc_reports_2015.geojson" });
     map.addSource("wards", { type: "geojson", data: zones });
-    map.addLayer({ id: "nrsc", type: "fill", source: "nrsc", paint: { "fill-color": "#9ECAE1", "fill-opacity": 0.45 } });
+    map.addLayer({ id: "nrsc", type: "fill", source: "nrsc", paint: { "fill-color": "#6BAED6", "fill-opacity": 0.45 } });
     map.addLayer({ id: "cells", type: "fill", source: "cells", paint: { "fill-color": "#ccc", "fill-opacity": 0.82 } });
-    map.addLayer({ id: "streets", type: "line", source: "streets", layout: { visibility: "none" }, paint: { "line-color": "#E6550D", "line-width": 1.3 } });
+    map.addLayer({ id: "streets", type: "line", source: "streets", layout: { visibility: "none" }, paint: { "line-color": "#D94801", "line-width": 1.3 } });
     map.addLayer({ id: "wards-fill", type: "fill", source: "wards", paint: { "fill-color": "#000", "fill-opacity": 0 } });
-    map.addLayer({ id: "wards", type: "line", source: "wards", paint: { "line-color": "#13233A", "line-width": 0.7, "line-opacity": 0.55 } });
+    map.addLayer({ id: "wards", type: "line", source: "wards", paint: { "line-color": "#0F2942", "line-width": 0.7, "line-opacity": 0.55 } });
     map.addLayer({ id: "wards-hi", type: "line", source: "wards", filter: ["==", ["get", "zone_id"], selected ?? -1], paint: { "line-color": "#F5B942", "line-width": 4 } });
-    map.addLayer({ id: "gcc", type: "circle", source: "gcc", layout: { visibility: "none" }, paint: { "circle-radius": 2.6, "circle-color": "#111", "circle-stroke-color": "#fff", "circle-stroke-width": 0.6 } });
+    map.addLayer({ id: "gcc", type: "circle", source: "gcc", layout: { visibility: "none" }, paint: { "circle-radius": 2.6, "circle-color": "#0F2942", "circle-stroke-color": "#fff", "circle-stroke-width": 0.6 } });
     paintCells();
     applyToggles();
   }
@@ -227,7 +246,7 @@
       const wardTxt = p.zone ? `Ward ${p.zone}` : "Outside GCC wards";
       new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(e.lngLat).setHTML(
         `<b>250 m cell · ${wardTxt}</b><br>2015 flood extent (NRSC): <b>${Math.round(100 * p.flood_nrsc)}%</b> of cell` +
-        `<br>Built-up on flood land: <b>${fmt1(p[`bf_${first}`])} → ${fmt1(p[`bf_${y}`])} ha</b> (${first}–${y})` +
+        `<br>Built-up on flood land: <b>${fmt1(p[`bf_${T0}`])} → ${fmt1(p[`bf_${y}`])} ha</b> (${T0}–${y})` +
         `<br>All built-up, ${y}: <b>${fmt1(p[`bu_${y}`])} ha</b>` +
         `<br>GCC flood reports in cell: <b>${p.gcc_reports ?? 0}</b> · elevation ${Math.round(p.elev_m)} m`).addTo(map);
     }

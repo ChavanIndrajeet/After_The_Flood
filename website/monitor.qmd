@@ -28,16 +28,16 @@ include-in-header:
     <div class="ctrl">
       <label for="metric"><b>Map shows</b></label>
       <select id="metric">
-        <option value="growth">Growth on 2015 flood land since the first year</option>
+        <option value="growth">Growth on 2015 flood land since 2017</option>
         <option value="flood">Built-up area on 2015 flood land</option>
         <option value="all">All built-up area</option>
       </select>
       <div class="toggles" style="margin-top:0.5rem">
         <label><input type="checkbox" id="t-cells" checked> <span class="sw" style="background:#C8321F"></span> Built-up (250 m cells)</label>
-        <label><input type="checkbox" id="t-nrsc" checked> <span class="sw" style="background:#9ECAE1"></span> 2015 flood extent (NRSC)</label>
-        <label><input type="checkbox" id="t-streets"> <span class="sw" style="background:#E6550D"></span> Crowd-reported flooded streets</label>
-        <label><input type="checkbox" id="t-gcc"> <span class="sw" style="background:#111;border-radius:50%"></span> GCC flood reports</label>
-        <label><input type="checkbox" id="t-wards" checked> <span class="sw" style="border:2px solid #13233A"></span> GCC ward boundaries</label>
+        <label><input type="checkbox" id="t-nrsc" checked> <span class="sw" style="background:#6BAED6"></span> 2015 flood extent (NRSC)</label>
+        <label><input type="checkbox" id="t-streets"> <span class="sw" style="background:#D94801"></span> Crowd-reported flooded streets</label>
+        <label><input type="checkbox" id="t-gcc"> <span class="sw" style="background:#0F2942;border-radius:50%"></span> GCC flood reports</label>
+        <label><input type="checkbox" id="t-wards" checked> <span class="sw" style="border:2px solid #0F2942"></span> GCC ward boundaries</label>
       </div>
     </div>
 
@@ -60,7 +60,7 @@ include-in-header:
     <div id="ward-detail">
       <h3><span class="close" id="wd-close" title="Close">✕</span><span id="wd-title">Ward</span></h3>
       <div class="statrow">
-        <div class="stat"><div class="v" id="wd-change">–</div><div class="l">change in built-up on flood land</div></div>
+        <div class="stat"><div class="v" id="wd-change">–</div><div class="l" id="wd-change-l">change in built-up on flood land</div></div>
         <div class="stat"><div class="v" id="wd-flood">–</div><div class="l">of the ward flooded in 2015 (NRSC)</div></div>
       </div>
       <div class="chartbox">
@@ -70,7 +70,7 @@ include-in-header:
     </div>
 
     <h3>Ward watchlist</h3>
-    <p class="sub" style="margin-bottom:0.4rem">GCC wards ranked by growth in built-up area on 2015 flood land. Click a row.</p>
+    <p class="sub" style="margin-bottom:0.4rem">GCC wards ranked by growth in built-up area on 2015 flood land since 2017. Click a row.</p>
     <div class="watchwrap">
       <table class="watch">
         <thead><tr><th>#</th><th>Ward</th><th class="r" style="text-align:right">+ ha</th><th style="text-align:right">%</th></tr></thead>
@@ -79,7 +79,7 @@ include-in-header:
     </div>
     <a class="dl" id="dl" href="data/watchlist.csv" download>⬇ Download the full watchlist (CSV)</a>
 
-    <p class="note"><b>How to use this.</b> A screening tool for planning review, not a property-level flood-risk assessment. It uses the 2015 flood extent mapped by NRSC (about 100 m detail) and building footprints estimated by Google’s Open Buildings model, which can be noisy year to year. Wards cover the Greater Chennai Corporation; suburbs (Tambaram, Pallikaranai, Mudichur) appear on the map but not in the ward list. <a href="process.html">How it was made</a> · <a href="appendix.html">Methods and limits</a></p>
+    <p class="note"><b>How to use this.</b> A screening tool for planning review, not a property-level flood-risk assessment. It uses the 2015 flood extent mapped by NRSC (about 100 m detail) and building footprints estimated by Google’s Open Buildings model, which can be noisy year to year; trends are measured from 2017, with 2016 shown for context. Wards cover the Greater Chennai Corporation; suburbs (Tambaram, Pallikaranai, Mudichur) appear on the map but not in the ward list. <a href="process.html">How it was made</a> · <a href="appendix.html">Methods and limits</a></p>
   </div>
   <div id="fgm-mapwrap">
     <div id="fgm-map" role="region" aria-label="Map of built-up growth on 2015 flood land"></div>

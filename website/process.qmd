@@ -30,19 +30,19 @@ In dense neighbourhoods, flooded streets don’t look dark to radar: the signal 
 
 The **NRSC extent (<span class="num" data-k="flood_nrsc">186</span> km²)** is the main flood layer used in the Monitor.
 
-## Step 3 · Measure growth, <span class="num" data-k="first">2016</span>–<span class="num" data-k="last">2023</span>
+## Step 3 · Measure growth, <span class="num" data-k="data_first">2016</span>–<span class="num" data-k="last">2023</span>
 
-Google Open Buildings 2.5D Temporal gives yearly building maps at 0.5 m. Every pixel was summed into the 10 m grid, after checking that Google’s faster 4 m overview undercounted built-up area. Built-up area grew from <span class="num" data-k="bu_first">141</span> to <span class="num" data-k="bu_last">181</span> km² (<span class="num" data-k="bu_pct">+28%</span>).
+Google Open Buildings 2.5D Temporal gives yearly building maps at 0.5 m. Every pixel was summed into the 10 m grid, after checking that Google’s faster 4 m overview undercounted built-up area. Built-up area was <span class="num" data-k="bu_data_first">141</span> km² in <span class="num" data-k="data_first">2016</span> and <span class="num" data-k="bu_last">181</span> km² in <span class="num" data-k="last">2023</span>; from <span class="num" data-k="first">2017</span>, the first year of consistent data, it grew <span class="num" data-k="bu_pct">–</span>.
 
 ![Built-up area by year, with year-to-year changes; flagged years look like model noise](../outputs/final/figures/s08_growth_by_year.png)
 
-::: {.callout-warning appearance="simple"}
-**The first year needs care.** Built-up area jumps sharply between the first two years, then grows slowly. The [technical appendix](appendix.qmd#the-2016-2017-jump) explains why this is most likely a data effect, and what it means for the figures below.
+::: {.callout-note appearance="simple"}
+**Two baselines.** The **December 2015 flood** is the hazard baseline: every result is about land that flooded in 2015. **2017** is the growth baseline: built-up area jumps about 15% citywide from 2016 to 2017, then grows 0–4% a year, and the jump is smaller on flood land than elsewhere, which points to a data effect rather than post-flood rebuilding. So all trends below are measured from 2017; 2016 stays on the Monitor’s slider for context. [Full reasoning](appendix.qmd#two-baselines-why-the-trend-starts-in-2017).
 :::
 
 ## Step 4 · Overlay: is the city building on flood land?
 
-Built-up area on 2015 flood land grew from <span class="num" data-k="bf_first">31.2</span> to <span class="num" data-k="bf_last">38.1</span> km² (<span class="num" data-k="bf_pct">+22%</span>).
+From <span class="num" data-k="first">2017</span> to <span class="num" data-k="last">2023</span>, built-up area on 2015 flood land grew from <span class="num" data-k="bf_first">–</span> to <span class="num" data-k="bf_last">–</span> km² (<span class="num" data-k="bf_pct">–</span>).
 
 ![Built-up area on 2015 flood land each year, compared with the whole study area](../outputs/final/figures/s11_exposure_over_time.png)
 
@@ -50,9 +50,9 @@ Because new construction almost always happens next to existing buildings, the f
 
 ![Ratio of new construction on each hazard layer to its share of buildable land](../outputs/final/figures/s12_fair_comparison.png)
 
-For the NRSC extent the ratio is <span class="num" data-k="ratio">1.15</span>: <span class="num" data-k="new_flood">7.4</span> km² of new construction, slightly more than expected. Former lake beds and land below 5 m saw less building than expected.
+For the NRSC extent the ratio is <span class="num" data-k="ratio">–</span>: <span class="num" data-k="new_flood">–</span> km² of new construction since <span class="num" data-k="first">2017</span>. Former lake beds and land below 5 m saw less building than expected.
 
-**Is it slowing down?** By period, the ratio was <span class="num" data-k="periods">2016–2018: 1.25 · 2018–2020: 1.09 · 2020–2023: 1.11</span>. Differences under ±0.1 are within data noise, and the first period starts from the uncertain first year.
+**Is it slowing down?** By period, the ratio was <span class="num" data-k="periods">–</span>. Differences under ±0.1 are within data noise, so only a consistent fall across all three periods would count as slowing down.
 
 ![New construction on 2015 flood land by period](../outputs/final/figures/s13_slowdown_by_period.png)
 
@@ -60,7 +60,7 @@ For the NRSC extent the ratio is <span class="num" data-k="ratio">1.15</span>: <
 
 ![New construction on land that flooded in 2015](../outputs/final/figures/s14_new_construction_on_flood_map.png){width=70%}
 
-Results were summed for all <span class="num" data-k="nwards">200</span> GCC wards and ranked by growth in built-up area on 2015 flood land. The top three: <span class="num" data-k="top1">Ward 177 · Adyar</span>, <span class="num" data-k="top2">Ward 22 · Madhavaram</span> and <span class="num" data-k="top3">Ward 64 · Thiru-Vi-Ka-Nagar</span>.
+Results were summed for all <span class="num" data-k="nwards">200</span> GCC wards and ranked by growth in built-up area on 2015 flood land. The top three since <span class="num" data-k="first">2017</span>: <span class="num" data-k="top1">–</span>, <span class="num" data-k="top2">–</span> and <span class="num" data-k="top3">–</span>.
 
 ![Ward watchlist: where built-up area on flood land grew most](../outputs/final/figures/s15_watchlist.png)
 

@@ -35,7 +35,7 @@ Reusable functions are in `chennai_flood.py` in the [repository](https://github.
 2. **Radar flood map.** Speckle filter (Lee); seasonal brightening removed (citywide median change); water = VV below −15 dB **and** at least 3 dB darker than before; permanent water, slopes over 5° and land above 40 m removed; patches under 0.1 ha removed. An automatic (Otsu) cutoff was tried first, but the 6 December image has no separate water peak.
 3. **Reference flood layers.** NRSC polygons and buffered crowd streets rasterized to the grid.
 4. **Buildings.** Each year’s 0.5 m pixels summed exactly into 10 m cells: built-up share (presence > 0.5), estimated count, mean height.
-5. **Overlay.** Built-up area on each flood layer per year; new construction = cell under 5% built at the start, 30% or more built at the end.
+5. **Overlay.** Built-up area on each flood layer per year; new construction = cell under 5% built at the start (2017), 30% or more built at the end (2023).
 6. **Fair comparison.** Share of new construction on a layer ÷ share of buildable land on it, using only empty land within 100 m of existing buildings (where construction actually happens; median distance 14 m). Repeated without dense neighbourhoods as a robustness check.
 7. **Wards and web export.** Ward totals and 250 m cells written as GeoJSON for the Monitor.
 
@@ -56,20 +56,34 @@ Reusable functions are in `chennai_flood.py` in the [repository](https://github.
 
 **Radar brightening test.** Built-up pixels that became brighter after the flood were tested as a sign of hidden urban flooding: 21.8% of built-up land brightened inside the NRSC flood extent vs 23.3% outside, so brightening does not identify flooded neighbourhoods and was not used.
 
-## The 2016–2017 jump
+## Two baselines: why the trend starts in 2017
 
-Built-up area rises from 141.2 km² in 2016 to 162.4 km² in 2017 (+15% in one year), then grows 0–4% a year to 180.8 km² in 2023. Two explanations were considered:
+The project uses two baselines, and keeping them separate is what makes the trend figures reliable.
 
-- **Rebuilding after the flood.** If flood damage removed buildings and rebuilding followed, the jump should be concentrated on land that flooded. Instead, built-up area on 2015 flood land grew *less* than the whole study area from 2016 to 2017 (+12.4% vs +15.0%), and most of the increase was on land that did not flood.
+| Baseline | What it is | Year |
+|---|---|---|
+| **Hazard baseline** | Which land flooded | **December 2015** |
+| **Growth baseline** | The first reliable picture of the post-flood city | **2017** |
+
+**Why not 2016?** The natural starting point after a December 2015 flood is 2016, and that was the original design. But in the building data, built-up area rises from 141.2 km² in 2016 to 162.4 km² in 2017 (+15% in one year), then grows 0–4% a year to 180.8 km² in 2023. Two explanations were tested:
+
+- **Rebuilding after the flood.** If flood damage removed buildings and rebuilding followed, the jump should be concentrated on land that flooded. Instead, built-up area on 2015 flood land grew *less* than the whole study area from 2016 to 2017 (+12.4% vs +15.0%), and most of the increase was on land that did not flood. Floods also rarely remove building footprints: most buildings stood and were damaged inside.
 - **A data effect.** Open Buildings Temporal is derived from Sentinel-2 imagery. Only one Sentinel-2 satellite was in orbit in 2016 (the second launched in March 2017), giving fewer and cloudier images in a monsoon year, which plausibly led to fewer detected buildings.
 
-The evidence favours a data effect. Figures measured from 2016, including the first period of the slowdown chart, are therefore likely overstated; the later periods are the more reliable guide to the trend. The Monitor shows a warning when this pattern is present.
+The evidence favours a data effect. Measuring growth from 2016 would mix real construction with detection error and overstate it, especially in the first period of the slowdown comparison.
+
+**What this means in the product**
+
+- The Monitor’s year slider still runs from 2016, so the full record is visible; 2016 is labelled as context, and the charts shade it.
+- All trend figures (growth on flood land, the fair comparison, the three periods 2017–19, 2019–21, 2021–23, and the ward watchlist ranking) are measured from 2017.
+- Construction between the flood and 2017 is not lost: it is part of the 2017 stock of buildings on flood land, so exposure is fully counted. Only its timing is unknown.
+- The question still covers six years of post-flood building decisions, 2017 to 2023.
 
 ## Limitations
 
 - **One flood event.** The flood layer is December 2015 only; areas that flood in other events are not captured.
 - **Resolution.** The NRSC extent is about 100 m, coarser than the 10 m building data; cells near its edges are uncertain.
-- **Model-estimated buildings.** Open Buildings is a machine-learning product, noisy year to year (see the 2016–2017 jump and a small drop in 2021). Built-up *area* is used rather than building counts, which overstate growth in dense areas.
+- **Model-estimated buildings.** Open Buildings is a machine-learning product, noisy year to year (see the 2016–2017 jump above, the reason trends start in 2017, and a small drop in 2021). Built-up *area* is used rather than building counts, which overstate growth in dense areas.
 - **Assumptions.** Crowd streets buffered ±25 m; new construction thresholds (5% / 30%); buildable land within 100 m of existing buildings.
 - **Ward coverage.** Wards cover the Greater Chennai Corporation only; suburbs appear on the map but not in the watchlist.
 - **Use.** A screening tool for planning review, not a property-level flood-risk assessment.

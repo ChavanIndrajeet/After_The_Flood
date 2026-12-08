@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-549078e436d6d2077e229bd36326b1fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-19dd01a5028141d3e39758efeb7d8013.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -158,7 +158,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data sources</a></li>
   <li><a href="#pipeline" id="toc-pipeline" class="nav-link" data-scroll-target="#pipeline">Pipeline</a></li>
   <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">Validation</a></li>
-  <li><a href="#the-20162017-jump" id="toc-the-20162017-jump" class="nav-link" data-scroll-target="#the-20162017-jump">The 2016–2017 jump</a></li>
+  <li><a href="#two-baselines-why-the-trend-starts-in-2017" id="toc-two-baselines-why-the-trend-starts-in-2017" class="nav-link" data-scroll-target="#two-baselines-why-the-trend-starts-in-2017">Two baselines: why the trend starts in 2017</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#course-requirements-met" id="toc-course-requirements-met" class="nav-link" data-scroll-target="#course-requirements-met">Course requirements met</a></li>
   <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools">Tools</a></li>
@@ -285,7 +285,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Radar flood map.</strong> Speckle filter (Lee); seasonal brightening removed (citywide median change); water = VV below −15 dB <strong>and</strong> at least 3 dB darker than before; permanent water, slopes over 5° and land above 40 m removed; patches under 0.1 ha removed. An automatic (Otsu) cutoff was tried first, but the 6 December image has no separate water peak.</li>
 <li><strong>Reference flood layers.</strong> NRSC polygons and buffered crowd streets rasterized to the grid.</li>
 <li><strong>Buildings.</strong> Each year’s 0.5 m pixels summed exactly into 10 m cells: built-up share (presence &gt; 0.5), estimated count, mean height.</li>
-<li><strong>Overlay.</strong> Built-up area on each flood layer per year; new construction = cell under 5% built at the start, 30% or more built at the end.</li>
+<li><strong>Overlay.</strong> Built-up area on each flood layer per year; new construction = cell under 5% built at the start (2017), 30% or more built at the end (2023).</li>
 <li><strong>Fair comparison.</strong> Share of new construction on a layer ÷ share of buildable land on it, using only empty land within 100 m of existing buildings (where construction actually happens; median distance 14 m). Repeated without dense neighbourhoods as a robustness check.</li>
 <li><strong>Wards and web export.</strong> Ward totals and 250 m cells written as GeoJSON for the Monitor.</li>
 </ol>
@@ -323,21 +323,55 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Building method check</strong> (fast 4 m overview vs exact 0.5 m sum, four 3 km squares, 2016 and 2023): counts matched in three of four squares, but built-up area differed by up to 15% (Tambaram), so the exact method was used throughout.</p>
 <p><strong>Radar brightening test.</strong> Built-up pixels that became brighter after the flood were tested as a sign of hidden urban flooding: 21.8% of built-up land brightened inside the NRSC flood extent vs 23.3% outside, so brightening does not identify flooded neighbourhoods and was not used.</p>
 </section>
-<section id="the-20162017-jump" class="level2">
-<h2 class="anchored" data-anchor-id="the-20162017-jump">The 2016–2017 jump</h2>
-<p>Built-up area rises from 141.2 km² in 2016 to 162.4 km² in 2017 (+15% in one year), then grows 0–4% a year to 180.8 km² in 2023. Two explanations were considered:</p>
+<section id="two-baselines-why-the-trend-starts-in-2017" class="level2">
+<h2 class="anchored" data-anchor-id="two-baselines-why-the-trend-starts-in-2017">Two baselines: why the trend starts in 2017</h2>
+<p>The project uses two baselines, and keeping them separate is what makes the trend figures reliable.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Baseline</th>
+<th>What it is</th>
+<th>Year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hazard baseline</strong></td>
+<td>Which land flooded</td>
+<td><strong>December 2015</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Growth baseline</strong></td>
+<td>The first reliable picture of the post-flood city</td>
+<td><strong>2017</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why not 2016?</strong> The natural starting point after a December 2015 flood is 2016, and that was the original design. But in the building data, built-up area rises from 141.2 km² in 2016 to 162.4 km² in 2017 (+15% in one year), then grows 0–4% a year to 180.8 km² in 2023. Two explanations were tested:</p>
 <ul>
-<li><strong>Rebuilding after the flood.</strong> If flood damage removed buildings and rebuilding followed, the jump should be concentrated on land that flooded. Instead, built-up area on 2015 flood land grew <em>less</em> than the whole study area from 2016 to 2017 (+12.4% vs +15.0%), and most of the increase was on land that did not flood.</li>
+<li><strong>Rebuilding after the flood.</strong> If flood damage removed buildings and rebuilding followed, the jump should be concentrated on land that flooded. Instead, built-up area on 2015 flood land grew <em>less</em> than the whole study area from 2016 to 2017 (+12.4% vs +15.0%), and most of the increase was on land that did not flood. Floods also rarely remove building footprints: most buildings stood and were damaged inside.</li>
 <li><strong>A data effect.</strong> Open Buildings Temporal is derived from Sentinel-2 imagery. Only one Sentinel-2 satellite was in orbit in 2016 (the second launched in March 2017), giving fewer and cloudier images in a monsoon year, which plausibly led to fewer detected buildings.</li>
 </ul>
-<p>The evidence favours a data effect. Figures measured from 2016, including the first period of the slowdown chart, are therefore likely overstated; the later periods are the more reliable guide to the trend. The Monitor shows a warning when this pattern is present.</p>
+<p>The evidence favours a data effect. Measuring growth from 2016 would mix real construction with detection error and overstate it, especially in the first period of the slowdown comparison.</p>
+<p><strong>What this means in the product</strong></p>
+<ul>
+<li>The Monitor’s year slider still runs from 2016, so the full record is visible; 2016 is labelled as context, and the charts shade it.</li>
+<li>All trend figures (growth on flood land, the fair comparison, the three periods 2017–19, 2019–21, 2021–23, and the ward watchlist ranking) are measured from 2017.</li>
+<li>Construction between the flood and 2017 is not lost: it is part of the 2017 stock of buildings on flood land, so exposure is fully counted. Only its timing is unknown.</li>
+<li>The question still covers six years of post-flood building decisions, 2017 to 2023.</li>
+</ul>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
 <li><strong>One flood event.</strong> The flood layer is December 2015 only; areas that flood in other events are not captured.</li>
 <li><strong>Resolution.</strong> The NRSC extent is about 100 m, coarser than the 10 m building data; cells near its edges are uncertain.</li>
-<li><strong>Model-estimated buildings.</strong> Open Buildings is a machine-learning product, noisy year to year (see the 2016–2017 jump and a small drop in 2021). Built-up <em>area</em> is used rather than building counts, which overstate growth in dense areas.</li>
+<li><strong>Model-estimated buildings.</strong> Open Buildings is a machine-learning product, noisy year to year (see the 2016–2017 jump above, the reason trends start in 2017, and a small drop in 2021). Built-up <em>area</em> is used rather than building counts, which overstate growth in dense areas.</li>
 <li><strong>Assumptions.</strong> Crowd streets buffered ±25 m; new construction thresholds (5% / 30%); buildable land within 100 m of existing buildings.</li>
 <li><strong>Ward coverage.</strong> Wards cover the Greater Chennai Corporation only; suburbs appear on the map but not in the watchlist.</li>
 <li><strong>Use.</strong> A screening tool for planning review, not a property-level flood-risk assessment.</li>
